@@ -475,6 +475,15 @@ button.rec-on{background:#c81e1e !important;color:#fff !important;border-color:#
 <option value="15a40">Humanizado: responder entre 15 e 40 minutos</option>
 </select>
 <p style="font-size:13.5px;margin-top:8px">Nunca na hora. A automação sempre espera, mostra que está digitando e responde como gente, porque resposta instantânea entrega que é robô.</p>
+<label for="auto-limit">Limite de conversas iniciadas por dia</label>
+<select id="auto-limit" onchange="setLimit(this.value)">
+<option value="10">10 pessoas por dia</option>
+<option value="20">20 pessoas por dia</option>
+<option value="30">30 pessoas por dia</option>
+<option value="50">50 pessoas por dia</option>
+<option value="0">Sem limite definido</option>
+</select>
+<p style="font-size:13.5px;margin-top:8px">Você manda no ritmo: atingiu o limite do dia, a fila pausa e continua no dia seguinte. É assim que o número fica protegido e a conversa continua humana.</p>
 </div>
 </div>
 
@@ -649,7 +658,7 @@ button.rec-on{background:#c81e1e !important;color:#fff !important;border-color:#
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = "3.2.0";
+const APP_VERSION = "3.3.0";
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d){ try{ const v = localStorage.getItem("rc_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
@@ -895,8 +904,10 @@ function renderLeads(){
     const msg = roteiro(sp, l.nome)[STAGES[st]] || roteiro(sp, l.nome)["Abertura"];
     const sel = `<select onchange="setStage(${idx}, this.value)" style="width:auto;padding:7px 9px;font-size:13px;margin-top:6px">${opts.map(v=>`<option value="${v}" ${v===st?"selected":""}>${STAGES[v]}</option>`).join("")}</select>`;
     const followTxt = (l.follow && l.follow > Date.now()) ? ` · retorno suave em ${new Date(l.follow).toLocaleDateString("pt-BR")}` : "";
+    const lim = dailyLimit(); const blocked = lim > 0 && sentToday() >= lim;
     return `<div class="lead ${l.done?'done':''}"><div class="info"><b>${l.nome.replace(/</g,"&lt;")}</b><span>+${l.num}${l.neg ? " · "+l.neg.replace(/</g,"&lt;") : ""}${followTxt}</span>${sel}</div>
-    ${l.done ? '<span style="color:var(--green);font-weight:700">Enviado ✓</span>' :
+    ${l.done ? '<span style="color:var(--green);font-weight:700">Enviado ✓</span>' : blocked ?
+    '<span style="color:var(--gold);font-weight:700;font-size:13px">Limite do dia atingido</span>' :
     `<a class="btn btn-green btn-sm" target="_blank" rel="noopener" href="${waLink(l.num, msg)}" onclick="markSent(${idx})">Abrir e enviar</a>`}</div>`;
   }).join("") || '<p style="color:var(--muted);margin-top:14px">Sua fila está vazia. Cole os primeiros leads acima para começar.</p>';
   fillAnalyzeLeads();
@@ -976,6 +987,8 @@ function dictate(targetId, btn){
   try { rec.start(); } catch(e) { btn.textContent = old; }
 }
 function setDelay(v){ store.set("delay", v); toast("Tempo de resposta humanizado salvo."); }
+function setLimit(v){ store.set("limit", Number(v)); renderLeads(); toast("Limite diário salvo."); }
+function dailyLimit(){ return store.get("limit", 20); }
 const NUMWORDS = { "cem":100, "duzentos":200, "trezentos":300, "quatrocentos":400, "quinhentos":500, "seiscentos":600, "setecentos":700, "oitocentos":800, "novecentos":900, "cinquenta":50, "vinte":20, "trinta":30, "quarenta":40, "sessenta":60, "setenta":70, "oitenta":80, "noventa":90, "dez":10, "quinze":15, "dois":2, "duas":2, "três":3, "tres":3, "quatro":4, "cinco":5, "seis":6, "sete":7, "oito":8, "nove":9, "mil":1 };
 function cmdValue(t){
   const m = t.match(/(\d{2,3})\s*mil/); if (m) return Number(m[1]) * 1000;
@@ -998,14 +1011,18 @@ function runCommand(){
   if (/caminh/.test(t)) terms.push("caminh");
   if (/terreno|lote/.test(t)) terms.push("terreno", "lote");
   const anoVem = /(ano que vem|começar ano|comecar ano|início do ano|inicio do ano|2027)/.test(t);
+  const sufM = t.match(/(?:que tem|que tenham|com)\s+([a-záéíóúâêôãõç ]{2,30}?)\s+no final/);
+  const suf = sufM ? sufM[1].trim() : null;
   const matched = cur.filter(l=>{
     const neg = (l.neg || "").toLowerCase();
+    const nome = (l.nome || "").toLowerCase();
+    if (suf && !(nome.endsWith(suf) || neg.endsWith(suf) || nome.includes(" " + suf) || neg.includes(suf))) return false;
     if (val && !neg.replace(/\D/g, "").includes(String(val)) && !neg.includes(String(val/1000) + " mil")) return false;
     if (anoVem && !/(ano que vem|2027|começo do ano|comeco do ano|início do ano|inicio do ano)/.test(neg)) return false;
     if (terms.length && !terms.some(x=>neg.includes(x))) return false;
     return true;
   });
-  const show = (val || anoVem || terms.length) ? matched : [];
+  const show = (val || anoVem || terms.length || suf) ? matched : [];
   if (!show.length){
     $("cmd-out").innerHTML = `<div class="script"><h4>Ninguém encontrado com esse recorte</h4><p>Confira se a negociação dos leads na aba Campanhas traz o valor e a descrição, por exemplo: Carta de 200 mil, começa no ano que vem. É por esse texto que o comando encontra as pessoas.</p></div>`;
     return;
@@ -1107,6 +1124,7 @@ function renderInicio(){
   const a = autos();
   $("d-autos").innerHTML = AUTOS.map(([k, t, d])=>`<div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><b style="font-size:15px">${t}</b><p style="font-size:13.5px">${d}</p></div><label class="switch"><input type="checkbox" ${a[k] ? "checked" : ""} onchange="toggleAuto('${k}', this.checked)"><span></span></label></div>`).join("");
   const dl = $("auto-delay"); if (dl) dl.value = store.get("delay", "2a5");
+  const lm = $("auto-limit"); if (lm) lm.value = String(dailyLimit());
   const wa = store.get("wa", null);
   if (wa && wa.code){
     $("wa-banner-text").innerHTML = `Número <b>+${wa.num}</b> registrado para <b>${(wa.emp||"sua empresa").replace(/</g,"&lt;")}</b>. Código <b>${wa.code}</b> gerado. Status: aguardando a ativação do servidor com a autorização da Meta.`;
