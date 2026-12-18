@@ -120,6 +120,11 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:v
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#0e3a2a;border:1px solid var(--green);color:#dffbef;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:760px){.sticky-cta.show{display:flex}.wrap{padding-bottom:110px}}
+.band{margin-top:30px;text-align:center;font-size:clamp(21px,4vw,30px);font-weight:800;letter-spacing:-.01em;background:linear-gradient(90deg,rgba(201,168,106,.10),rgba(18,185,129,.10),rgba(201,168,106,.10));border:1px solid var(--line);border-radius:18px;padding:24px 18px}
+.band em{font-style:normal;color:var(--gold)}
+.dtag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;color:#04231a;background:var(--green);border-radius:999px;padding:5px 10px;margin-bottom:10px}
+.depo p{margin-top:8px}
+.depo p b{color:var(--ink)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 .hero>*{animation:fadeUp .7s ease both}
 .hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}.hero>*:nth-child(4){animation-delay:.24s}.hero>*:nth-child(5){animation-delay:.32s}.hero>*:nth-child(6){animation-delay:.4s}
@@ -162,15 +167,14 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 <!-- ============ LANDING ============ -->
 <div class="view on" id="view-landing"><div class="wrap">
 <div class="hero">
-<span class="pill">Plataforma de conversa e agendamento no WhatsApp</span>
-<h1>Sua lista de leads está parada. <em>Ela podia estar virando reunião.</em></h1>
-<p class="sub">Todo dia, contatos que já demonstraram interesse esfriam no seu WhatsApp porque ninguém chamou de novo, do jeito certo, na hora certa. O <b>Reunião Certa</b> pega essa lista, conduz cada conversa com um <b>roteiro profissional completo</b> e transforma resposta em <b>reunião marcada</b>, sem improviso e sem colocar seu número em risco.</p>
+<span class="pill">Para quem vende pelo WhatsApp e vive de conversa</span>
+<h1>Seu próximo cliente já está no seu WhatsApp. <em>Falta a conversa certa para ele dizer sim.</em></h1>
+<p class="sub">Você não precisa de mais leads. Precisa conversar direito com os que já tem. O <b>Reunião Certa</b> pega sua lista de contatos, coloca um <b>especialista com roteiro completo</b> para conduzir cada conversa e transforma resposta em <b>reunião marcada</b>. Sem improviso, sem mensagem com cara de robô e sem colocar seu número em risco.</p>
 <div class="cta-row">
 <button class="btn btn-green" onclick="goAuth('signup')">Criar minha conta grátis</button>
 <button class="btn btn-ghost" onclick="goAuth('login')">Já tenho conta, entrar</button>
 </div>
-<p class="micro">Leva menos de 1 minuto. Você responde 3 perguntas, faz o tour guiado e já sai conversando.</p>
-<img class="capa" src="capa.webp" alt="Reunião Certa: Conversas que viram reuniões">
+<p class="micro">Sua conta fica pronta em menos de 1 minuto. Você responde 3 perguntas, faz o tour guiado e já sai testando a conversa no seu próprio número.</p>
 <div class="video-card">
 <div class="n">VEJA FUNCIONANDO</div>
 <h3>Da lista parada à reunião marcada, em segundos</h3>
@@ -179,25 +183,51 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 </div>
 </div>
 
+<div class="band">Lead parado não compra. <em>Lead bem conversado marca reunião.</em></div>
+
 <section>
-<h2>O problema não é falta de lead. <em>É falta de conversa.</em></h2>
-<p>Lead parado não compra. Quem volta a conversar com método, com abertura certa, retorno no tempo certo e fechamento com dois horários, marca reunião. Quem improvisa, é ignorado. O Reunião Certa foi desenhado para você nunca mais travar na pergunta “o que eu mando agora?”.</p>
+<h2>Benefícios de quem <em>conversa com método</em></h2>
+<p>Nada aqui é promessa vazia. É o que muda na sua rotina de vendas quando cada conversa passa a ter roteiro, tempo certo e fechamento.</p>
 <div class="steps">
-<div class="card"><div class="n">PASSO 1</div><h3>Sua lista entra</h3><p>Cole ou importe seus contatos. Nome, número e negociação viram uma fila de disparo personalizada, um a um, no seu ritmo.</p></div>
-<div class="card"><div class="n">PASSO 2</div><h3>O especialista conduz</h3><p>Escolha o especialista do seu nicho: ele traz abertura, retornos programados de 24h, 48h e 72h e respostas prontas para as 8 objeções mais comuns.</p></div>
-<div class="card"><div class="n">PASSO 3</div><h3>Vira reunião</h3><p>Cada resposta do lead tem a próxima fala pronta. Quem diz sim vira reunião marcada, com mensagem de confirmação pronta para enviar.</p></div>
+<div class="card"><div class="n">BENEFÍCIO 1</div><h3>Nunca mais trave no que mandar</h3><p>Abertura, retorno, objeção e fechamento: cada momento da conversa já tem a fala pronta, escrita por um especialista do seu nicho. Você só conduz.</p></div>
+<div class="card"><div class="n">BENEFÍCIO 2</div><h3>Sua lista antiga volta a render</h3><p>Aqueles contatos de meses atrás, que você já dava como perdidos, voltam a conversar quando são chamados do jeito certo e na hora certa.</p></div>
+<div class="card"><div class="n">BENEFÍCIO 3</div><h3>Reunião marcada, e não só resposta</h3><p>Conversa que não pede horário morre no meio. Todo roteiro fecha com dois horários para o lead escolher, e quem diz sim vira reunião com confirmação pronta.</p></div>
+<div class="card"><div class="n">BENEFÍCIO 4</div><h3>Seu número protegido</h3><p>A fila anda um a um, com rodadas e pausas que você controla, e cada envio passa pela sua confirmação. Conversa de verdade, sem queimar seu WhatsApp.</p></div>
+<div class="card"><div class="n">BENEFÍCIO 5</div><h3>Serve para o seu mercado</h3><p>Consórcio, veículos, imóveis, agro, saúde, beleza, serviços e mais: são 15 especialistas, e cada um fala a língua de quem compra de você.</p></div>
+<div class="card"><div class="n">BENEFÍCIO 6</div><h3>Treine antes de ir para o real</h3><p>Teste a conversa no seu próprio número e treine com um lead simulado. Quando for para o cliente de verdade, você já sabe exatamente o que acontece.</p></div>
 </div>
 </section>
 
 <section>
-<h2>Tudo o que você recebe <em>ao criar a conta</em></h2>
+<h2>Resultados que <em>nascem dessa estrutura</em></h2>
+<p>São exemplos ilustrativos de uso, montados a partir do fluxo real da ferramenta, para você enxergar o antes e o depois. Os depoimentos reais dos primeiros usuários entram aqui com nome e foto assim que chegarem.</p>
+<div class="steps">
+<div class="card depo"><span class="dtag">EXEMPLO ILUSTRATIVO</span><h3>A lista parada</h3><p><b>Antes:</b> dezenas de contatos de meses atrás, sem nenhuma conversa ativa e sem ninguém chamando de volta.</p><p><b>Depois:</b> primeira rodada com o roteiro do especialista, conversas retomadas e leads pedindo os horários da reunião.</p></div>
+<div class="card depo"><span class="dtag">EXEMPLO ILUSTRATIVO</span><h3>O famoso vou pensar</h3><p><b>Antes:</b> a conversa morria na primeira objeção, porque cada resposta era improvisada na hora.</p><p><b>Depois:</b> as 8 objeções mais comuns com resposta pronta, e a conversa seguindo até o fechamento com dois horários.</p></div>
+<div class="card depo"><span class="dtag">EXEMPLO ILUSTRATIVO</span><h3>A constância que faltava</h3><p><b>Antes:</b> um contato hoje, outro nunca mais. Lead frio esquecido no meio de dezenas de conversas.</p><p><b>Depois:</b> retorno programado em 24h, 48h e 72h, sempre com a fala certa, até o sim ou até o encerramento educado.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Tudo o que você recebe <em>ao criar sua conta</em></h2>
 <ul class="check">
 <li><b>✓ 15 especialistas, um por nicho:</b> consórcio, veículos, imóveis, caminhões, motos, agro, clínicas, beleza, infoprodutos, comércio online, restaurantes, fitness, serviços locais, imobiliárias e energia solar.</li>
 <li><b>✓ Roteiro completo de conversa:</b> abertura, retornos programados, quebra de objeções, fechamento com 2 horários, confirmação e lembrete. Nada de mensagem solta.</li>
-<li><b>✓ Disparo protegido:</b> fila um a um pelo seu próprio WhatsApp, com rodadas e pausas, para conversar sem queimar seu número.</li>
-<li><b>✓ Treino antes de ir para o lead:</b> teste a conversa no seu próprio número e treine com um lead simulado antes de disparar de verdade.</li>
+<li><b>✓ Disparo protegido:</b> fila um a um pelo seu próprio WhatsApp, com rodadas e intervalos que você controla, para conversar sem queimar seu número.</li>
+<li><b>✓ Área de treino completa:</b> conversa com você mesmo no seu número e treino com lead simulado antes de falar com qualquer cliente.</li>
+<li><b>✓ Aba de reuniões:</b> quem diz sim vira reunião salva, com a mensagem de confirmação pronta para enviar.</li>
 <li><b>✓ Tour guiado na primeira entrada:</b> em 10 passos você conhece a ferramenta inteira e já sai com a automação do seu nicho montada.</li>
 </ul>
+</section>
+
+<section>
+<h2>Como usar, <em>em 3 passos simples</em></h2>
+<p>Criou a conta, usou. É assim, sem configuração complicada e sem precisar entender de tecnologia.</p>
+<div class="steps">
+<div class="card"><div class="n">PASSO 1</div><h3>Crie sua conta e responda 3 perguntas</h3><p>Email do Google, sua senha criada na hora e o seu nicho. A ferramenta escolhe seu especialista e monta sua automação.</p></div>
+<div class="card"><div class="n">PASSO 2</div><h3>Coloque sua lista e faça o tour</h3><p>Cole ou importe seus contatos e aprenda cada parte da ferramenta no tour guiado, terminando com a conversa de teste no seu número.</p></div>
+<div class="card"><div class="n">PASSO 3</div><h3>Dispare e conduza até o sim</h3><p>Abra cada conversa com a mensagem pronta, responda com o roteiro e feche com dois horários. Quem aceita vira reunião na sua aba.</p></div>
+</div>
 </section>
 
 <section>
@@ -216,9 +246,9 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 
 <section>
 <h2 style="text-align:center">Sua próxima reunião está <em>na sua lista de hoje.</em></h2>
-<p style="text-align:center;margin:0 auto">Crie a conta, faça o tour e mande a primeira conversa ainda hoje.</p>
+<p style="text-align:center;margin:0 auto">Enquanto você pensa, seus contatos continuam parados. Crie a conta agora, faça o tour e mande a primeira conversa ainda hoje.</p>
 <div class="cta-row" style="max-width:560px;margin:22px auto 0">
-<button class="btn btn-green" onclick="goAuth('signup')">Começar agora e criar conta</button>
+<button class="btn btn-green" onclick="goAuth('signup')">Começar agora e criar minha conta</button>
 <button class="btn btn-ghost" onclick="goAuth('login')">Entrar na minha conta</button>
 </div>
 </section>
@@ -388,7 +418,7 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = "2.1.0";
+const APP_VERSION = "2.2.0";
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d){ try{ const v = localStorage.getItem("rc_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
