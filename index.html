@@ -419,6 +419,17 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 <p style="margin-top:4px" id="wa-banner-text">Conecte seu número para a automação usar ele como matriz: a IA conversa com seus contatos, reprospecta sua lista e faz os retornos sozinha.</p>
 <button class="btn btn-green btn-block" id="wa-banner-btn" onclick="openPane('conectar',this)" style="margin-top:12px">Conectar meu WhatsApp Business</button>
 </div>
+<div class="card" style="margin-top:14px">
+<h3>Comando de voz</h3>
+<p style="margin-top:4px">Fale ou escreva o que você quer e a ferramenta prepara o trabalho. Exemplo: faça o retorno de todas as cartas de duzentos mil. Ou: retome quem tem casa de dois quartos e ficou de começar no ano que vem.</p>
+<label for="cmd-text">Seu comando</label>
+<textarea id="cmd-text" rows="2" placeholder="Ex.: faça o retorno de todas as cartas de duzentos mil"></textarea>
+<div class="row" style="margin-top:10px">
+<button class="btn btn-gold" onclick="dictate('cmd-text', this)">Falar o comando</button>
+<button class="btn btn-green" onclick="runCommand()">Executar comando</button>
+</div>
+<div id="cmd-out"></div>
+</div>
 <div class="kpis" style="margin-top:14px">
 <div class="kpi"><b id="d-total">0</b><span>contatos na base</span></div>
 <div class="kpi"><b id="d-sent">0</b><span>enviados hoje</span></div>
@@ -432,6 +443,13 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 <h3>Automações</h3>
 <p style="margin-top:4px">As mesmas automações das grandes plataformas de disparo, feitas para rodar só no celular.</p>
 <div id="d-autos" style="margin-top:10px"></div>
+<label for="auto-delay">Tempo de resposta da automação</label>
+<select id="auto-delay" onchange="setDelay(this.value)">
+<option value="2a5">Humanizado: responder entre 2 e 5 minutos</option>
+<option value="5a15">Humanizado: responder entre 5 e 15 minutos</option>
+<option value="15a40">Humanizado: responder entre 15 e 40 minutos</option>
+</select>
+<p style="font-size:13.5px;margin-top:8px">Nunca na hora. A automação sempre espera, mostra que está digitando e responde como gente, porque resposta instantânea entrega que é robô.</p>
 </div>
 </div>
 
@@ -485,6 +503,8 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 <p style="margin-top:4px">Cole aqui a conversa que você já teve com o contato. A ferramenta lê o que ele disse, identifica o momento da conversa e entrega a próxima fala certa do seu especialista, pronta para enviar.</p>
 <label for="an-text">Conversa com o contato</label>
 <textarea id="an-text" rows="5" placeholder="Cole aqui as últimas mensagens trocadas com esse contato"></textarea>
+<div class="row" style="margin-top:8px"><button class="btn btn-ghost btn-sm" onclick="dictate('an-text', this)">Ditar a transcrição do áudio</button></div>
+<p style="font-size:13px;margin-top:6px">Recebeu um áudio do lead? Toque o áudio, dite a transcrição aqui ou cole o texto, e a ferramenta lê e responde do mesmo jeito.</p>
 <label for="an-lead">Enviar a resposta para</label>
 <select id="an-lead"><option value="">Só gerar a resposta</option></select>
 <button class="btn btn-green btn-block" onclick="analyzeChat()" style="margin-top:12px">Ler a conversa e gerar a próxima fala</button>
@@ -588,7 +608,7 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = "3.0.0";
+const APP_VERSION = "3.1.0";
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d){ try{ const v = localStorage.getItem("rc_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
@@ -640,6 +660,7 @@ function roteiro(sp, nome){
   "Fechamento com 2 horários": `Perfeito, ${n}! Para te mostrar tudo com calma e sem compromisso, consigo te atender em dois horários: amanhã às 10h ou às 15h. Qual fica melhor para você?`,
   "Confirmação": `Fechado, ${n}! Nossa reunião está marcada. Te mando um lembrete antes do horário. Se precisar remarcar, é só me avisar por aqui.`,
   "Lembrete": `Oi, ${n}! Só confirmando nossa reunião de hoje. Estou preparando tudo para te mostrar. Até já!`,
+  "Não imediato: retorno suave": `Sem problema, ${n}, e obrigado pela sinceridade. Não vou ficar te chamando, prometo. Só vou te mandar uma mensagem daqui a uns dias se aparecer uma condição realmente boa para ${sp[4]}, porque aí eu ia me sentir mal de não te avisar. Sucesso para você!`,
   "Objeção: está caro": `Entendo, ${n}. É justamente por isso que a conversa vale a pena: a ideia é encaixar em ${sp[3]}, sem apertar seu mês. Na reunião eu te mostro os números com calma e você decide.`,
   "Objeção: não tenho dinheiro agora": `Sem problema, ${n}. Planejar não é pagar tudo agora. É começar do tamanho que cabe hoje. Na reunião eu te mostro por onde começar sem comprometer seu orçamento.`,
   "Objeção: vou pensar": `Claro, ${n}, pensar é importante. Só me diz: o que exatamente você quer avaliar: o valor, o prazo ou como funciona? Assim eu te mando a informação certa e você decide tranquilo.`,
@@ -783,9 +804,14 @@ function renderScripts(){
   const i = ESPEC.findIndex(e=>e[1]===sel); const sp = ESPEC[i<0?0:i];
   $("app-sub").textContent = `Especialista ativo: ${sp[0]} · ${sp[1]}`;
   const r = roteiro(sp, p.nome ? "{nome}" : "{nome}");
-  $("scripts").innerHTML = Object.entries(r).map(([k,v])=>`
+  $("scripts").innerHTML = Object.entries(r).map(([k,v])=>{
+    const isObj = k.startsWith("Objeção") || k.startsWith("Não imediato");
+    return `
     <div class="script"><h4>${k}</h4><p>${v.replace(/</g,"&lt;")}</p>
-    <div class="row"><button class="btn btn-gold btn-sm" onclick='copyText(${JSON.stringify(v)}, this)'>Copiar texto</button></div></div>`).join("");
+    <div class="row"><button class="btn btn-gold btn-sm" onclick='copyText(${JSON.stringify(v)}, this)'>Copiar texto</button></div>
+    ${isObj ? `<div class="row" style="margin-top:8px"><button class="btn btn-ghost btn-sm" onclick='recToggle(${JSON.stringify(k)}, this)'>Gravar meu áudio</button><button class="btn btn-ghost btn-sm au-play" data-auk="${k.replace(/"/g,"&quot;")}" style="display:none" onclick='playAudio(${JSON.stringify(k)})'>Ouvir meu áudio</button><button class="btn btn-ghost btn-sm au-del" data-auk="${k.replace(/"/g,"&quot;")}" style="display:none" onclick='delAudioBtn(${JSON.stringify(k)})'>Excluir áudio</button></div><p style="font-size:12.5px;margin-top:6px">Grave sua voz respondendo a esta objeção. Quando ela aparecer numa conversa, a ferramenta entrega seu texto junto com seu áudio, do seu jeito.</p>` : ""}</div>`;
+  }).join("");
+  refreshAudioButtons();
 }
 function digits(num){ let d = String(num||"").replace(/\D/g,""); if (d && !d.startsWith("55")) d = "55"+d; return d; }
 function waLink(num, text){ return `https://wa.me/${digits(num)}?text=${encodeURIComponent(text)}`; }
@@ -827,7 +853,8 @@ function renderLeads(){
     const st = STAGES[l.stage] ? l.stage : "novo";
     const msg = roteiro(sp, l.nome)[STAGES[st]] || roteiro(sp, l.nome)["Abertura"];
     const sel = `<select onchange="setStage(${idx}, this.value)" style="width:auto;padding:7px 9px;font-size:13px;margin-top:6px">${opts.map(v=>`<option value="${v}" ${v===st?"selected":""}>${STAGES[v]}</option>`).join("")}</select>`;
-    return `<div class="lead ${l.done?'done':''}"><div class="info"><b>${l.nome.replace(/</g,"&lt;")}</b><span>+${l.num}${l.neg ? " · "+l.neg.replace(/</g,"&lt;") : ""}</span>${sel}</div>
+    const followTxt = (l.follow && l.follow > Date.now()) ? ` · retorno suave em ${new Date(l.follow).toLocaleDateString("pt-BR")}` : "";
+    return `<div class="lead ${l.done?'done':''}"><div class="info"><b>${l.nome.replace(/</g,"&lt;")}</b><span>+${l.num}${l.neg ? " · "+l.neg.replace(/</g,"&lt;") : ""}${followTxt}</span>${sel}</div>
     ${l.done ? '<span style="color:var(--green);font-weight:700">Enviado ✓</span>' :
     `<a class="btn btn-green btn-sm" target="_blank" rel="noopener" href="${waLink(l.num, msg)}" onclick="markSent(${idx})">Abrir e enviar</a>`}</div>`;
   }).join("") || '<p style="color:var(--muted);margin-top:14px">Sua fila está vazia. Cole os primeiros leads acima para começar.</p>';
@@ -849,6 +876,7 @@ function analyzeChat(){
   const find = frag => keys.find(k=>k.toLowerCase().includes(frag));
   let key = null, stage = "";
   if (!raw){ key = "Retorno 24h"; stage = "Sem resposta ainda: hora do retorno de 24h"; }
+  else if (/^(não|nao)\b/.test(t.trim()) || /(não quero|nao quero|sem interesse|não tenho interesse|nao tenho interesse|não vou querer)/.test(t)){ key = "Não imediato: retorno suave"; stage = "Lead disse não de imediato: nada de insistir. Resposta leve e retorno remarcado"; }
   else if (/(quero|fechar|topo|aceito|pode marcar|vamos marcar)/.test(t)){ key = "Fechamento com 2 horários"; stage = "Lead quente: pronto para marcar a reunião"; }
   else if (/(caro|preço|preco|valor|desconto|parcel)/.test(t) && find("caro")){ key = find("caro"); stage = "Objeção de preço identificada"; }
   else if (/(pensar|vou ver|depois vejo|analisar)/.test(t) && find("vou pensar")){ key = find("vou pensar"); stage = "Objeção vou pensar identificada"; }
@@ -860,11 +888,103 @@ function analyzeChat(){
   else { key = "Retorno 24h"; stage = "Conversa aberta, sem objeção clara: seguir com retorno de 24h"; }
   const txt = r[key] || r["Abertura"];
   const sendBtn = lead ? `<a class="btn btn-green btn-sm" target="_blank" rel="noopener" href="${waLink(lead.num, txt)}">Enviar para ${lead.nome.replace(/</g,"&lt;")}</a>` : "";
+  const isNo = key.startsWith("Não imediato");
+  const reBtn = (lead && isNo) ? `<button class="btn btn-ghost btn-sm" onclick="rescheduleLead(${Number(idx)})">Remarcar retorno para 7 dias</button>` : "";
+  const auBtn = (key.startsWith("Objeção") || isNo) ? `<button class="btn btn-ghost btn-sm" onclick='playAudio(${JSON.stringify(key)})'>Ouvir meu áudio desta objeção</button>` : "";
   $("an-out").innerHTML = `<div class="script"><h4>${stage}</h4><p>${txt.replace(/</g,"&lt;")}</p>
-  <div class="row"><button class="btn btn-gold btn-sm" onclick='copyText(${JSON.stringify(txt)}, this)'>Copiar resposta</button>${sendBtn}</div></div>`;
+  <div class="row"><button class="btn btn-gold btn-sm" onclick='copyText(${JSON.stringify(txt)}, this)'>Copiar resposta</button>${sendBtn}${reBtn}${auBtn}</div></div>`;
 }
 function markSent(idx){ const cur = leads(); if (cur[idx]){ cur[idx].done = true; store.set("leads", cur); bumpSent(); setTimeout(renderLeads, 600); } }
 function clearLeads(){ store.set("leads", []); renderLeads(); }
+
+/* Áudios por objeção, voz e comandos */
+let _db = null;
+function idb(cb){ if (_db) return cb(_db); const rq = indexedDB.open("rcdb", 1); rq.onupgradeneeded = ()=>{ rq.result.createObjectStore("audios"); }; rq.onsuccess = ()=>{ _db = rq.result; cb(_db); }; rq.onerror = ()=>cb(null); }
+function audioSave(key, blob){ idb(db=>{ if (db) db.transaction("audios", "readwrite").objectStore("audios").put(blob, key); }); }
+function audioGet(key, cb){ idb(db=>{ if (!db) return cb(null); const rq = db.transaction("audios").objectStore("audios").get(key); rq.onsuccess = ()=>cb(rq.result || null); rq.onerror = ()=>cb(null); }); }
+function audioDel(key){ idb(db=>{ if (db) db.transaction("audios", "readwrite").objectStore("audios").delete(key); }); }
+const recState = {};
+function recToggle(key, btn){
+  const st = recState[key];
+  if (st && st.rec.state === "recording"){ st.rec.stop(); btn.textContent = "Gravar meu áudio"; return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder){ toast("Este aparelho não liberou a gravação aqui dentro."); return; }
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(stream=>{
+    const rec = new MediaRecorder(stream); const chunks = [];
+    rec.ondataavailable = e=>{ if (e.data.size) chunks.push(e.data); };
+    rec.onstop = ()=>{ stream.getTracks().forEach(t=>t.stop()); audioSave(key, new Blob(chunks, { type: rec.mimeType || "audio/webm" })); refreshAudioButtons(); toast("Áudio salvo. Ele entra junto com o texto quando essa objeção aparecer."); };
+    recState[key] = { rec }; rec.start(); btn.textContent = "Parar gravação";
+    toast("Gravando sua voz. Toque em parar quando terminar.");
+  }).catch(()=>toast("Permita o microfone para gravar seu áudio."));
+}
+function playAudio(key){ audioGet(key, blob=>{ if (!blob){ toast("Nenhum áudio salvo aqui ainda."); return; } const a = new Audio(URL.createObjectURL(blob)); a.play(); }); }
+function delAudioBtn(key){ audioDel(key); setTimeout(refreshAudioButtons, 150); toast("Áudio excluído."); }
+function refreshAudioButtons(){
+  document.querySelectorAll(".au-play").forEach(b=>{
+    const key = b.getAttribute("data-auk");
+    audioGet(key, blob=>{ const show = blob ? "" : "none"; b.style.display = show; const del = document.querySelector(`.au-del[data-auk="${CSS.escape(key)}"]`); if (del) del.style.display = show; });
+  });
+}
+function dictate(targetId, btn){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR){ toast("Este aparelho não liberou o ditado por voz aqui. Escreva o texto que funciona igual."); return; }
+  const rec = new SR(); rec.lang = "pt-BR"; rec.interimResults = false;
+  const old = btn.textContent; btn.textContent = "Ouvindo... fale agora";
+  rec.onresult = e=>{ const txt = e.results[0][0].transcript; const el = $(targetId); el.value = (el.value ? el.value + " " : "") + txt; };
+  rec.onend = ()=>{ btn.textContent = old; };
+  rec.onerror = ()=>{ btn.textContent = old; toast("Não consegui ouvir. Tente de novo, mais perto do microfone."); };
+  try { rec.start(); } catch(e) { btn.textContent = old; }
+}
+function setDelay(v){ store.set("delay", v); toast("Tempo de resposta humanizado salvo."); }
+const NUMWORDS = { "cem":100, "duzentos":200, "trezentos":300, "quatrocentos":400, "quinhentos":500, "seiscentos":600, "setecentos":700, "oitocentos":800, "novecentos":900, "cinquenta":50, "vinte":20, "trinta":30, "quarenta":40, "sessenta":60, "setenta":70, "oitenta":80, "noventa":90, "dez":10, "quinze":15, "dois":2, "duas":2, "três":3, "tres":3, "quatro":4, "cinco":5, "seis":6, "sete":7, "oito":8, "nove":9, "mil":1 };
+function cmdValue(t){
+  const m = t.match(/(\d{2,3})\s*mil/); if (m) return Number(m[1]) * 1000;
+  const w = t.match(/(cem|duzentos|trezentos|quatrocentos|quinhentos|seiscentos|setecentos|oitocentos|novecentos)\s*mil/); if (w) return NUMWORDS[w[1]] * 1000;
+  const m2 = t.match(/(\d{2,3})\s*mil/); return m2 ? Number(m2[1]) * 1000 : null;
+}
+function runCommand(){
+  const raw = $("cmd-text").value.trim();
+  if (!raw){ toast("Fale ou escreva o comando primeiro."); return; }
+  const t = raw.toLowerCase();
+  const cur = leads();
+  const val = cmdValue(t);
+  const terms = [];
+  if (/carta/.test(t)) terms.push("carta");
+  if (/casa/.test(t)) terms.push("casa");
+  if (/(dois quartos|2 quartos)/.test(t)) terms.push("quarto");
+  if (/apartamento|apto/.test(t)) terms.push("apartamento", "apto");
+  if (/carro|veículo|veiculo/.test(t)) terms.push("carro", "veículo", "veiculo");
+  if (/moto/.test(t)) terms.push("moto");
+  if (/caminh/.test(t)) terms.push("caminh");
+  if (/terreno|lote/.test(t)) terms.push("terreno", "lote");
+  const anoVem = /(ano que vem|começar ano|comecar ano|início do ano|inicio do ano|2027)/.test(t);
+  const matched = cur.filter(l=>{
+    const neg = (l.neg || "").toLowerCase();
+    if (val && !neg.replace(/\D/g, "").includes(String(val)) && !neg.includes(String(val/1000) + " mil")) return false;
+    if (anoVem && !/(ano que vem|2027|começo do ano|comeco do ano|início do ano|inicio do ano)/.test(neg)) return false;
+    if (terms.length && !terms.some(x=>neg.includes(x))) return false;
+    return true;
+  });
+  const show = (val || anoVem || terms.length) ? matched : [];
+  if (!show.length){
+    $("cmd-out").innerHTML = `<div class="script"><h4>Ninguém encontrado com esse recorte</h4><p>Confira se a negociação dos leads na aba Campanhas traz o valor e a descrição, por exemplo: Carta de 200 mil, começa no ano que vem. É por esse texto que o comando encontra as pessoas.</p></div>`;
+    return;
+  }
+  window._cmdIdx = show.map(l=>cur.indexOf(l));
+  $("cmd-out").innerHTML = `<div class="script"><h4>${show.length} pessoa(s) encontrada(s)</h4><p>${show.map(l=>l.nome.replace(/</g,"&lt;")).join(", ")}</p><div class="row"><button class="btn btn-green btn-sm" onclick="applyCommand()">Preparar o retorno dessas pessoas</button></div></div>`;
+}
+function applyCommand(){
+  const cur = leads(); const idxs = window._cmdIdx || [];
+  idxs.forEach(i=>{ if (cur[i]){ cur[i].stage = "s24"; cur[i].done = false; } });
+  store.set("leads", cur); renderLeads(); renderInicio();
+  toast("Retorno preparado. A fila da aba Campanhas já está com essas pessoas na etapa de retorno.");
+  openPane("disparo", document.querySelector('#tabbar button[data-pane="disparo"]'));
+}
+function rescheduleLead(idx){
+  const cur = leads(); if (!cur[idx]) return;
+  cur[idx].follow = Date.now() + 7 * 24 * 3600 * 1000; cur[idx].done = true;
+  store.set("leads", cur); renderLeads();
+  toast("Retorno suave marcado para daqui a 7 dias, sem insistência.");
+}
 
 /* Início, campanhas e conexão WhatsApp */
 const AUTOS = [
@@ -884,6 +1004,7 @@ function renderInicio(){
   $("d-funil").innerHTML = rows.map(([label, v])=>`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>${label}</span><b>${v}</b></div><div style="height:8px;background:rgba(255,255,255,.08);border-radius:99px;margin-top:4px"><div style="height:100%;width:${Math.round(v/max*100)}%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:99px"></div></div></div>`).join("") || "";
   const a = autos();
   $("d-autos").innerHTML = AUTOS.map(([k, t, d])=>`<div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><b style="font-size:15px">${t}</b><p style="font-size:13.5px">${d}</p></div><label class="switch"><input type="checkbox" ${a[k] ? "checked" : ""} onchange="toggleAuto('${k}', this.checked)"><span></span></label></div>`).join("");
+  const dl = $("auto-delay"); if (dl) dl.value = store.get("delay", "2a5");
   const wa = store.get("wa", null);
   if (wa && wa.code){
     $("wa-banner-text").innerHTML = `Número <b>+${wa.num}</b> registrado para <b>${(wa.emp||"sua empresa").replace(/</g,"&lt;")}</b>. Código <b>${wa.code}</b> gerado. Status: aguardando a ativação do servidor com a autorização da Meta.`;
