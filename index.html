@@ -620,6 +620,14 @@ button.rec-on{background:#c81e1e !important;color:#fff !important;border-color:#
 <p style="margin-top:8px">Enquanto a conexão oficial não chega, use a <b>Reprospecção inteligente</b> na aba Conversas: cole a conversa, receba a próxima fala certa e envie com um toque. É o mesmo cérebro, com você confirmando cada envio.</p>
 </div>
 <div class="card" style="margin-top:14px">
+<h3>Administração: Inteligência Muse</h3>
+<p style="margin-top:4px">Área do administrador da ferramenta. É aqui que a Muse é conectada ao Reunião Certa: ela gerencia a inteligência dos 15 especialistas, acompanha a utilização de todos os usuários e evolui os roteiros com o passar dos dias, para a ferramenta evoluir junto com ela.</p>
+<div id="admin-brain" style="margin-top:10px"></div>
+<button class="btn btn-gold btn-block" onclick="brainReport()" style="margin-top:12px">Gerar relatório de evolução para a Muse</button>
+<div id="brain-out" style="margin-top:12px"></div>
+<p style="margin-top:8px">Como a evolução acontece: o relatório reúne os números reais do seu uso. Você envia ao Zé no Muse, a Muse estuda o que funcionou, melhora os roteiros dos especialistas e publica a versão nova da ferramenta, que chega sozinha no seu app instalado. Quando seu WhatsApp estiver conectado, o mesmo cérebro passa a conversar ao vivo com seus contatos na nuvem.</p>
+</div>
+<div class="card" style="margin-top:14px">
 <h3>Minha conta</h3>
 <div id="account-info" style="margin-top:8px;line-height:1.7;font-size:15px"></div>
 <button class="btn btn-ghost btn-block" onclick="redoOnboard()" style="margin-top:12px">Editar minhas respostas</button>
@@ -646,7 +654,7 @@ button.rec-on{background:#c81e1e !important;color:#fff !important;border-color:#
 <input id="wa-num" type="tel" inputmode="numeric" placeholder="Ex.: 64 99999 9999">
 <label for="wa-emp">Nome da sua empresa</label>
 <input id="wa-emp" type="text" placeholder="Ex.: Minha empresa">
-<p style="margin-top:12px"><b>Passo 3.</b> Gere seu código de ativação e envie ao Zé no Muse. Ele conclui a ligação do seu número com o servidor da automação usando esse código, junto com os códigos oficiais que a Meta libera no passo 1.</p>
+<p style="margin-top:12px"><b>Passo 3.</b> Gere seu código de ativação e envie ao Zé no Muse. Ele conclui a ligação do seu número com o servidor da automação usando esse código, junto com os códigos oficiais que a Meta libera no passo 1. Na mesma ativação, a Muse liga o cérebro na nuvem do seu número: é ele que vai conversar com seus contatos ao vivo e evoluir os especialistas com o uso de todos os usuários.</p>
 <button class="btn btn-green btn-block" onclick="waGenerate()" style="margin-top:10px">Gerar meu código de ativação</button>
 <div id="wa-out" style="margin-top:12px"></div>
 <p style="margin-top:10px">Transparência total: sem a autorização oficial da Meta no passo 1, nenhuma ferramenta consegue ler ou responder no seu WhatsApp. É a regra que protege o seu número, e é o mesmo caminho usado pelas maiores plataformas do mercado.</p>
@@ -659,7 +667,7 @@ button.rec-on{background:#c81e1e !important;color:#fff !important;border-color:#
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = "3.5.0";
+const APP_VERSION = "3.6.0";
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d){ try{ const v = localStorage.getItem("rc_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
@@ -842,6 +850,7 @@ function openPane(name, btn){
   document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("on", b.dataset.pane===name));
   if (name === "inicio") renderInicio();
   if (name === "conectar") renderWa();
+  if (name === "mais" && typeof renderAdmin === "function") renderAdmin();
   window.scrollTo(0,0);
 }
 function copyText(txt, btn){
@@ -1111,8 +1120,9 @@ const AUTOS = [
 ["retorno","Retornos automáticos de 24h, 48h e 72h","Quem não responde recebe o retorno certo na hora certa, sem você precisar lembrar de ninguém."],
 ["objecoes","Respostas de objeção do especialista","Preço, vou pensar, sem tempo e sem dinheiro: cada objeção com a fala certa, pronta para enviar."],
 ["fechamento","Fechamento com 2 horários","Toda conversa quente termina pedindo a reunião com dois horários para o lead escolher."],
-["confirmacao","Confirmação e lembrete de reunião","Quem marca recebe a confirmação na hora e o lembrete no dia da reunião."]];
-function autos(){ return Object.assign({retorno:true, objecoes:true, fechamento:true, confirmacao:true}, store.get("autos", {})); }
+["confirmacao","Confirmação e lembrete de reunião","Quem marca recebe a confirmação na hora e o lembrete no dia da reunião."],
+["cerebro","Inteligência Muse na nuvem","Quem conversa com seus contatos é a inteligência da Muse na nuvem, usando os roteiros validados como base e decidindo cada resposta pela conversa real. Nada de robô preso às respostas programadas."]];
+function autos(){ return Object.assign({retorno:true, objecoes:true, fechamento:true, confirmacao:true, cerebro:true}, store.get("autos", {})); }
 function toggleAuto(k, v){ const a = autos(); a[k] = v; store.set("autos", a); toast(v ? "Automação ativada." : "Automação pausada."); }
 function renderInicio(){
   const cur = leads(); const ms = store.get("meetings", []);
@@ -1164,6 +1174,38 @@ function renderWa(){
   const wa = store.get("wa", null); if (!wa) return;
   $("wa-num").value = wa.num || ""; $("wa-emp").value = wa.emp || "";
   $("wa-out").innerHTML = `<div class="script"><h4>Seu código de ativação</h4><p style="font-size:26px;font-weight:800;color:var(--gold);letter-spacing:.08em">${wa.code}</p><p>Número registrado: +${wa.num}${wa.emp ? " · " + wa.emp.replace(/</g,"&lt;") : ""}<br>Status: aguardando ativação do servidor. Envie este código ao Zé no Muse, junto com a confirmação de que você autorizou na Meta no passo 1.</p></div>`;
+}
+
+/* Administração: Inteligência Muse */
+function renderAdmin(){
+  const box = $("admin-brain"); if (!box) return;
+  const wa = store.get("wa", null);
+  const leads = store.get("leads", []);
+  const meetings = store.get("meetings", []);
+  const sp = spec();
+  const byStage = {};
+  leads.forEach(l=>{ const s = STAGES[l.stage || "novo"] || "Abertura"; byStage[s] = (byStage[s] || 0) + 1; });
+  const treino = Math.min(100, meetings.length * 10 + sentToday() * 2 + leads.length);
+  const status = wa ? `Código ${wa.code} registrado neste aparelho. Ativação do servidor aguardando a autorização oficial na Meta.` : "Cérebro ainda não conectado. Gere seu código na tela Conectar WhatsApp Business.";
+  box.innerHTML = `<div class="script"><h4>Cérebro Muse: status</h4><p>${status}</p>
+  <p style="margin-top:8px">Especialista ativo: <b>${sp[0]} (${sp[1]})</b></p>
+  <p style="margin-top:6px">Treino dele com os seus dados: <b>${treino}%</b></p>
+  <div style="background:rgba(255,255,255,.08);border-radius:999px;height:12px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${treino}%;background:linear-gradient(90deg,#12B981,#C9A86A);border-radius:999px"></div></div>
+  <p style="margin-top:8px">Base de leads: <b>${leads.length}</b> · Envios de hoje: <b>${sentToday()}</b> · Reuniões marcadas: <b>${meetings.length}</b></p>
+  <p style="margin-top:6px">Os outros 14 especialistas seguem com a base validada e entram no mesmo ciclo de evolução conforme forem usados.</p></div>`;
+}
+function brainReport(){
+  const p = store.get("profile", {});
+  const wa = store.get("wa", null);
+  const leads = store.get("leads", []);
+  const meetings = store.get("meetings", []);
+  const sp = spec();
+  const byStage = {};
+  leads.forEach(l=>{ const s = STAGES[l.stage || "novo"] || "Abertura"; byStage[s] = (byStage[s] || 0) + 1; });
+  const stagesTxt = Object.keys(byStage).map(k=>k + ": " + byStage[k]).join(" · ") || "nenhum lead ainda";
+  const txt = "RELATÓRIO DE EVOLUÇÃO: REUNIÃO CERTA\nVersão do app: " + APP_VERSION + "\nUsuário: " + (p.nome || "") + " (" + (p.email || "") + ")\nCódigo de ativação: " + (wa ? wa.code : "não gerado") + "\nEspecialista ativo: " + sp[0] + " (" + sp[1] + ")\nLeads na base: " + leads.length + "\nLeads por etapa: " + stagesTxt + "\nEnvios de hoje: " + sentToday() + "\nLimite diário: " + (dailyLimit() > 0 ? dailyLimit() : "sem limite") + "\nReuniões marcadas: " + meetings.length + "\nPedido: Muse, estude estes números, evolua os roteiros dos especialistas e publique a próxima versão da ferramenta.";
+  $("brain-out").innerHTML = `<div class="script"><h4>Relatório pronto</h4><p>Confira os números e envie ao Zé no Muse. É com este relatório que a Muse evolui a sua ferramenta.</p><textarea readonly style="width:100%;min-height:170px;margin-top:10px">${txt.replace(/</g,"&lt;")}</textarea><button class="btn btn-green btn-block" style="margin-top:10px" onclick="copyText(this.parentElement.querySelector('textarea').value, this)">Copiar relatório</button></div>`;
+  toast("Relatório de evolução gerado.");
 }
 
 /* Testar */

@@ -1,5 +1,5 @@
 /* Reunião Certa — service worker com atualização automática */
-const CACHE = "reuniao-certa-v3-5-0";
+const CACHE = "reuniao-certa-v3-6-0";
 const CORE = ["./", "./index.html", "./manifest.json", "./icone-192.png", "./icone-512.png", "./capa.webp", "./logo.webp", "./mini.mp4"];
 
 self.addEventListener("install", (event) => {
