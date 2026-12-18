@@ -23,7 +23,7 @@
 :root{--navy:#0a2545;--navy2:#061a33;--panel:#0d2c50;--line:#23466d;--gold:#c9a86a;--green:#12b981;--green2:#0ea371;--ink:#eef4fb;--muted:#b9c9dc;--danger:#ff7a7a}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#16406e 0,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:var(--ink);min-height:100vh}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#16406e 0,transparent 60%),radial-gradient(900px 520px at 50% 115%,rgba(23,201,100,.22) 0,transparent 62%),linear-gradient(160deg,var(--navy),var(--navy2));color:var(--ink);min-height:100vh}
 button{font:inherit;cursor:pointer;border:0}
 input,select,textarea{font:inherit;width:100%;background:#081f3d;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:13px 14px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--gold)}
@@ -210,10 +210,10 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 .bub.typing{opacity:.75;font-style:italic}
 .gh-div{align-self:center;background:#182229;color:#aebac1;font-size:11.5px;padding:5px 12px;border-radius:999px;text-align:center}
 /* Navegação inferior fixa e microfone novo */
-#view-app .tabbar{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;border-radius:0;border-left:0;border-right:0;border-bottom:0;background:rgba(6,22,40,.94);backdrop-filter:blur(16px);padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:90;box-shadow:0 -12px 32px rgba(0,0,0,.35)}
-#view-app .tabbar button{flex:1;flex-direction:column;gap:3px;font-size:11px;font-weight:700;padding:7px 2px;border-radius:12px;color:var(--muted)}
+#view-app .tabbar{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;border-radius:0;border-left:0;border-right:0;border-bottom:0;background:linear-gradient(180deg,#e9f8ef,#cdeeda);border-top:2px solid #0e5c40;backdrop-filter:blur(16px);padding:8px 4px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:90;box-shadow:0 -12px 32px rgba(0,0,0,.35)}
+#view-app .tabbar button{flex:1;flex-direction:column;gap:3px;font-size:11px;font-weight:700;padding:7px 2px;border-radius:12px;color:#33523f;background:transparent;border:0}
 #view-app .tabbar button svg{width:23px;height:23px}
-#view-app .tabbar button.on{background:rgba(201,168,106,.16);color:var(--gold)}
+#view-app .tabbar button.on{background:rgba(11,61,44,.13);color:#0b3d2c}
 #view-app .wrap{padding-bottom:110px}
 .pane.on{animation:fadeUp .35s ease}
 .mic-wrap{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:14px}
@@ -427,6 +427,7 @@ button.rec-on{background:#c81e1e !important;color:#fff !important;border-color:#
 <div class="app-head">
 <img src="icone-192.png" alt="Reunião Certa" id="app-avatar">
 <div><h2 id="app-hello">Olá!</h2><p id="app-sub"></p></div>
+<button class="btn btn-ghost" id="snd-btn" style="margin-left:auto;width:auto;padding:9px 14px" onclick="rcSetMute(!rcMuted())">Som ligado</button>
 </div>
 <div class="tabbar" id="tabbar">
 <button data-pane="inicio" class="on" onclick="openPane('inicio',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span>Início</span></button>
@@ -658,7 +659,7 @@ button.rec-on{background:#c81e1e !important;color:#fff !important;border-color:#
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = "3.3.0";
+const APP_VERSION = "3.4.0";
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d){ try{ const v = localStorage.getItem("rc_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
@@ -1295,6 +1296,56 @@ if ("serviceWorker" in navigator){
     }catch(e){}
   });
 }
+</script>
+<script>
+/* Som de toque do Reunião Certa: o mesmo toque curto e satisfatório em tudo que a pessoa toca, com opção de silenciar no topo do app. */
+(function(){
+  var AC = null;
+  var muted = false;
+  try { muted = localStorage.getItem('rc_mute') === '1'; } catch(e){}
+  function ctx(){
+    if(!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
+    if(AC && AC.state === 'suspended'){ AC.resume(); }
+    return AC;
+  }
+  window.rcTap = function(){
+    if(muted) return;
+    var ac = ctx(); if(!ac) return;
+    var t = ac.currentTime;
+    var o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(620, t);
+    o.frequency.exponentialRampToValueAtTime(880, t + 0.05);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.12, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+    o.connect(g); g.connect(ac.destination);
+    o.start(t); o.stop(t + 0.12);
+    var o2 = ac.createOscillator(), g2 = ac.createGain();
+    o2.type = 'triangle';
+    o2.frequency.setValueAtTime(1320, t);
+    g2.gain.setValueAtTime(0.0001, t);
+    g2.gain.exponentialRampToValueAtTime(0.05, t + 0.01);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    o2.connect(g2); g2.connect(ac.destination);
+    o2.start(t); o2.stop(t + 0.08);
+  };
+  function updateBtn(){
+    var b = document.getElementById('snd-btn');
+    if(b){ b.textContent = muted ? 'Som desligado' : 'Som ligado'; }
+  }
+  window.rcMuted = function(){ return muted; };
+  window.rcSetMute = function(m){
+    muted = !!m;
+    try { localStorage.setItem('rc_mute', muted ? '1' : '0'); } catch(e){}
+    updateBtn();
+    if(!muted){ window.rcTap(); }
+  };
+  document.addEventListener('pointerdown', function(e){
+    if(e.target && e.target.closest && e.target.closest('button, [role="button"], a, select, input, label, .switch, .dot')){ window.rcTap(); }
+  }, true);
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', updateBtn); } else { updateBtn(); }
+})();
 </script>
 </body>
 </html>
