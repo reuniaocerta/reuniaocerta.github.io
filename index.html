@@ -2,13 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Reunião Certa — Conversas que viram reuniões</title>
-<meta name="description" content="Reunião Certa: plataforma premium com 15 especialistas e roteiros completos por nicho. Importe a planilha de leads, personalize a conversa e transforme respostas em reuniões marcadas.">
+<meta name="description" content="Reunião Certa: transforme sua lista de leads parada no WhatsApp em reuniões marcadas. 15 especialistas, roteiro completo por nicho, disparo protegido e follow-up pronto.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Reunião Certa">
 <meta property="og:title" content="Reunião Certa — Conversas que viram reuniões">
-<meta property="og:description" content="15 especialistas, roteiros completos por nicho e uma conversa guiada até o sim para a reunião.">
+<meta property="og:description" content="Sua lista de leads, virando reunião marcada. 15 especialistas e roteiro completo por nicho.">
 <meta property="og:image" content="https://reuniaocerta.github.io/capa-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,49 +20,151 @@
 <link rel="apple-touch-icon" href="icone-512.png">
 <link rel="manifest" href="manifest.json">
 <style>
-:root{--navy:#0a2545;--navy2:#061a33;--gold:#c9a86a;--green:#12b981;--ink:#eef4fb;--muted:#b9c9dc}
-*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#16406e 0,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:var(--ink);min-height:100vh}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
-header{display:flex;align-items:center;gap:14px}header img{width:54px;height:54px;border-radius:14px}
-.brand{font-weight:800;letter-spacing:.14em;font-size:15px}.brand small{display:block;letter-spacing:.02em;font-weight:500;color:var(--gold);font-size:13px;margin-top:2px}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:56px 0 40px}
-h1{font-size:clamp(38px,6vw,64px);line-height:1.04;letter-spacing:-.02em}h1 em{font-style:normal;color:var(--gold)}
-.sub{color:var(--muted);font-size:clamp(16px,2.4vw,20px);line-height:1.55;margin:20px 0 28px;max-width:34em}
-.badges{display:flex;flex-wrap:wrap;gap:10px}.badge{border:1px solid #2b4d75;border-radius:999px;padding:8px 14px;font-size:14px;color:var(--ink);background:#0d2c50}
-.badge b{color:var(--green)}
-.hero img.capa{width:100%;border-radius:20px;border:1px solid #2b4d75;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-section{padding:34px 0 6px}h2{font-size:clamp(24px,4vw,34px);margin-bottom:8px}h2+p{color:var(--muted);line-height:1.55;max-width:44em}
+:root{--navy:#0a2545;--navy2:#061a33;--panel:#0d2c50;--line:#23466d;--gold:#c9a86a;--green:#12b981;--green2:#0ea371;--ink:#eef4fb;--muted:#b9c9dc;--danger:#ff7a7a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#16406e 0,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}
+input,select,textarea{font:inherit;width:100%;background:#081f3d;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:13px 14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+label{font-size:13px;color:var(--muted);display:block;margin:14px 0 6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 90px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(6,26,51,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+.topbar img{width:40px;height:40px;border-radius:11px}
+.brand{font-weight:800;letter-spacing:.12em;font-size:13px;line-height:1.15}
+.brand small{display:block;letter-spacing:.02em;font-weight:500;color:var(--gold);font-size:12px}
+.topbar .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 20px;font-weight:700;font-size:15px;text-decoration:none;transition:.15s}
+.btn-gold{background:linear-gradient(180deg,#e3c88f,var(--gold));color:#231a05}
+.btn-green{background:linear-gradient(180deg,#17cf9a,var(--green2));color:#04231a}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-sm{padding:9px 16px;font-size:14px;border-radius:10px}
+.btn-block{width:100%}
+.btn:active{transform:scale(.98)}
+.hero{padding:44px 0 8px;text-align:left}
+.pill{display:inline-block;border:1px solid var(--line);background:var(--panel);color:var(--gold);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+h1{font-size:clamp(36px,7vw,60px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 0}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{color:var(--muted);font-size:clamp(16px,2.6vw,20px);line-height:1.55;margin:18px 0 26px;max-width:36em}
+.sub b{color:var(--ink)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.cta-row .btn{flex:1;min-width:200px;padding:16px 20px;font-size:16px}
+.micro{color:var(--muted);font-size:13px;margin-top:12px}
+.hero img.capa{width:100%;border-radius:20px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45);margin-top:30px}
+section{padding:38px 0 4px}
+h2{font-size:clamp(24px,4.4vw,34px);margin-bottom:8px;letter-spacing:-.01em}
+h2 em{font-style:normal;color:var(--gold)}
+h2+p{color:var(--muted);line-height:1.55;max-width:46em}
 .steps,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
-.card{background:#0d2c50;border:1px solid #23466d;border-radius:16px;padding:20px}
-.card .n{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.12em}
-.card h3{margin:8px 0 6px;font-size:18px}.card p{color:var(--muted);line-height:1.5;font-size:15px}
-.chip{display:flex;justify-content:space-between;gap:10px;background:#0d2c50;border:1px solid #23466d;border-radius:12px;padding:14px 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .n{color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.12em}
+.card h3{margin:8px 0 6px;font-size:18px}
+.card p{color:var(--muted);line-height:1.5;font-size:15px}
+.chip{display:flex;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .chip b{font-size:16px}.chip span{color:var(--muted);font-size:14px;text-align:right}
-footer{margin-top:52px;border-top:1px solid #23466d;padding-top:20px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:36px}}
+.check{list-style:none;margin-top:16px;display:grid;gap:10px}
+.check li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.45}
+.check li b{color:var(--green)}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:10px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{color:var(--muted);line-height:1.55;margin-top:8px;font-size:15px}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(6,26,51,.96);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;gap:10px}
+.sticky-cta .btn{flex:1}
+.view{display:none}
+.view.on{display:block}
+.auth-card{max-width:460px;margin:36px auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.auth-card img{width:60px;height:60px;border-radius:15px}
+.auth-card h2{font-size:24px;margin-top:14px}
+.auth-card .muted{color:var(--muted);font-size:14px;line-height:1.5;margin-top:6px}
+.tabs2{display:flex;background:#081f3d;border:1px solid var(--line);border-radius:12px;padding:4px;margin:18px 0 4px}
+.tabs2 button{flex:1;background:transparent;color:var(--muted);border-radius:9px;padding:10px;font-weight:700}
+.tabs2 button.on{background:var(--gold);color:#231a05}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:52px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:transparent;color:var(--muted);font-size:19px;padding:8px}
+.err{color:var(--danger);font-size:14px;margin-top:10px;min-height:18px}
+.hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+.app-head{display:flex;align-items:center;gap:12px;padding:22px 0 6px}
+.app-head img{width:46px;height:46px;border-radius:13px}
+.app-head h2{font-size:22px}
+.app-head p{color:var(--muted);font-size:14px}
+.tabbar{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar button{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px}
+.tabbar button.on{background:var(--gold);color:#231a05;border-color:var(--gold)}
+.pane{display:none;padding:14px 0 30px}
+.pane.on{display:block}
+.script{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+.script h4{font-size:15px;color:var(--gold);margin-bottom:6px}
+.script p{white-space:pre-wrap;line-height:1.55;font-size:15px;color:var(--ink)}
+.script .row{display:flex;gap:8px;margin-top:10px}
+.script .row .btn{flex:1}
+.lead{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.lead .info{flex:1;min-width:0}
+.lead .info b{display:block;font-size:15px}
+.lead .info span{color:var(--muted);font-size:13px}
+.lead.done{opacity:.45}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.kpi b{font-size:22px;display:block}
+.kpi span{color:var(--muted);font-size:12px}
+.tour-box{max-width:520px;margin:36px auto;background:var(--panel);border:1px solid var(--gold);border-radius:20px;padding:28px 24px;box-shadow:0 0 0 4px rgba(201,168,106,.12),0 24px 60px rgba(0,0,0,.45)}
+.tour-box .n{color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.14em}
+.tour-box h2{font-size:25px;margin:10px 0 8px}
+.tour-box p{color:var(--muted);line-height:1.6}
+.tour-dots{display:flex;gap:6px;margin:20px 0}
+.tour-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.tour-dots i.on{background:var(--gold)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#0e3a2a;border:1px solid var(--green);color:#dffbef;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:760px){.sticky-cta.show{display:flex}.wrap{padding-bottom:110px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header><img src="icone-192.png" alt="Símbolo do Reunião Certa"><div class="brand">REUNIÃO CERTA<small>Conversas que viram reuniões</small></div></header>
+<div class="topbar"><div class="topbar-in">
+<img src="icone-192.png" alt="Reunião Certa">
+<div class="brand">REUNIÃO CERTA<small>Conversas que viram reuniões</small></div>
+<div class="sp"></div>
+<button class="btn btn-ghost btn-sm" id="top-entrar" onclick="goAuth('login')">Entrar</button>
+<button class="btn btn-gold btn-sm" id="top-criar" onclick="goAuth('signup')">Criar conta grátis</button>
+<button class="btn btn-green btn-sm" id="top-abrir" style="display:none" onclick="openApp()">Abrir o aplicativo</button>
+</div></div>
 
+<!-- ============ LANDING ============ -->
+<div class="view on" id="view-landing"><div class="wrap">
 <div class="hero">
-<div>
-<h1>Sua lista de leads, <em>virando reunião</em> marcada.</h1>
-<p class="sub">Importe a planilha, escolha o especialista do seu nicho e conduza cada conversa com um roteiro completo — abertura, objeções e fechamento com dois horários — até o sim.</p>
-<div class="badges"><span class="badge"><b>15</b> especialistas</span><span class="badge">Roteiro completo por nicho</span><span class="badge">Follow-up 24h · 48h · 72h</span></div>
+<span class="pill">Plataforma de conversa e agendamento no WhatsApp</span>
+<h1>Sua lista de leads está parada. <em>Ela podia estar virando reunião.</em></h1>
+<p class="sub">Todo dia, contatos que já demonstraram interesse esfriam no seu WhatsApp porque ninguém chamou de novo, do jeito certo, na hora certa. O <b>Reunião Certa</b> pega essa lista, conduz cada conversa com um <b>roteiro profissional completo</b> e transforma resposta em <b>reunião marcada</b> — sem improviso e sem colocar seu número em risco.</p>
+<div class="cta-row">
+<button class="btn btn-green" onclick="goAuth('signup')">Criar minha conta grátis</button>
+<button class="btn btn-ghost" onclick="goAuth('login')">Já tenho conta — entrar</button>
 </div>
+<p class="micro">Leva menos de 1 minuto. Você responde 3 perguntas, faz o tour guiado e já sai conversando.</p>
 <img class="capa" src="capa.webp" alt="Reunião Certa — Conversas que viram reuniões">
 </div>
 
 <section>
-<h2>Como funciona</h2>
-<p>Três passos, sem improviso na conversa.</p>
+<h2>O problema não é falta de lead. <em>É falta de conversa.</em></h2>
+<p>Lead parado não compra. Quem volta a conversar com método — abertura certa, follow-up no tempo certo e fechamento com dois horários — marca reunião. Quem improvisa, é ignorado. O Reunião Certa foi desenhado para você nunca mais travar na pergunta “o que eu mando agora?”.</p>
 <div class="steps">
-<div class="card"><div class="n">PASSO 1</div><h3>Importe a planilha</h3><p>Nome, número e negociação são identificados automaticamente e a fila de disparo já nasce personalizada.</p></div>
-<div class="card"><div class="n">PASSO 2</div><h3>Dispare no seu ritmo</h3><p>Rodadas e intervalos configuráveis, com contador do dia, para conversar sem colocar seu número em risco.</p></div>
-<div class="card"><div class="n">PASSO 3</div><h3>Conduza até o sim</h3><p>Cada resposta do lead tem a próxima fala pronta. Quem aceita vira ativo na aba Reuniões, com horário marcado.</p></div>
+<div class="card"><div class="n">PASSO 1</div><h3>Sua lista entra</h3><p>Cole ou importe seus contatos. Nome, número e negociação viram uma fila de disparo personalizada, um a um, no seu ritmo.</p></div>
+<div class="card"><div class="n">PASSO 2</div><h3>O especialista conduz</h3><p>Escolha o especialista do seu nicho: ele traz abertura, follow-ups de 24h, 48h e 72h e respostas prontas para as 8 objeções mais comuns.</p></div>
+<div class="card"><div class="n">PASSO 3</div><h3>Vira reunião</h3><p>Cada resposta do lead tem a próxima fala pronta. Quem diz sim vira reunião marcada, com mensagem de confirmação pronta para enviar.</p></div>
 </div>
+</section>
+
+<section>
+<h2>Tudo o que você recebe <em>ao criar a conta</em></h2>
+<ul class="check">
+<li><b>✓ 15 especialistas, um por nicho</b> — consórcio, veículos, imóveis, caminhões, motos, agro, clínicas, beleza, infoprodutos, e-commerce, restaurantes, fitness, serviços locais, imobiliárias e energia solar.</li>
+<li><b>✓ Roteiro completo de conversa</b> — abertura, follow-ups, quebra de objeções, fechamento com 2 horários, confirmação e lembrete. Nada de mensagem solta.</li>
+<li><b>✓ Disparo protegido</b> — fila um a um pelo seu próprio WhatsApp, com rodadas e pausas, para conversar sem queimar seu número.</li>
+<li><b>✓ Treino antes de ir para o lead</b> — teste a conversa no seu próprio número e treine com um lead simulado antes de disparar de verdade.</li>
+<li><b>✓ Tour guiado na primeira entrada</b> — em 10 passos você conhece a ferramenta inteira e já sai com a automação do seu nicho montada.</li>
+</ul>
 </section>
 
 <section>
@@ -71,11 +173,503 @@ footer{margin-top:52px;border-top:1px solid #23466d;padding-top:20px;color:var(-
 <div class="grid" id="especialistas"></div>
 </section>
 
-<footer><span>REUNIÃO CERTA</span><span>Conversas que viram reuniões</span></footer>
+<section class="faq">
+<h2>Perguntas rápidas</h2>
+<details><summary>Preciso baixar algum aplicativo?</summary><p>Não. O Reunião Certa roda no navegador e pode ser instalado na tela inicial do celular, como um aplicativo — ícone próprio, abertura em tela cheia.</p></details>
+<details><summary>O disparo é automático e pode bloquear meu número?</summary><p>Não é um clique para todos. A fila é um a um, pelo seu próprio WhatsApp, com rodadas e intervalos que você controla. Você confere e confirma cada envio — é esse cuidado que protege seu número.</p></details>
+<details><summary>Serve para o meu nicho?</summary><p>São 15 especialistas com roteiros por nicho. Na criação da conta você informa o seu e a ferramenta já monta tudo com o especialista certo.</p></details>
+<details><summary>Como começo?</summary><p>Crie a conta com seu e-mail do Google (Gmail) e uma senha sua, responda 3 perguntas rápidas e faça o tour. Em poucos minutos você já está conversando com você mesmo, com a automação pronta.</p></details>
+</section>
+
+<section>
+<h2 style="text-align:center">Sua próxima reunião está <em>na sua lista de hoje.</em></h2>
+<p style="text-align:center;margin:0 auto">Crie a conta, faça o tour e mande a primeira conversa ainda hoje.</p>
+<div class="cta-row" style="max-width:560px;margin:22px auto 0">
+<button class="btn btn-green" onclick="goAuth('signup')">Começar agora — criar conta</button>
+<button class="btn btn-ghost" onclick="goAuth('login')">Entrar na minha conta</button>
 </div>
+</section>
+
+<footer><span>REUNIÃO CERTA</span><span>Conversas que viram reuniões</span><span id="ver-landing"></span></footer>
+</div></div>
+
+<div class="sticky-cta" id="sticky-cta">
+<button class="btn btn-ghost" onclick="goAuth('login')">Entrar</button>
+<button class="btn btn-green" onclick="goAuth('signup')">Criar conta grátis</button>
+</div>
+
+<!-- ============ AUTH ============ -->
+<div class="view" id="view-auth"><div class="wrap">
+<div class="auth-card">
+<img src="icone-192.png" alt="Reunião Certa">
+<h2 id="auth-title">Criar sua conta</h2>
+<p class="muted" id="auth-sub">Use seu e-mail do Google (Gmail) e crie sua própria senha agora. Ela fica guardada neste aparelho, protegida por hash.</p>
+<div class="tabs2">
+<button id="tab-signup" class="on" onclick="authMode('signup')">Criar conta</button>
+<button id="tab-login" onclick="authMode('login')">Entrar</button>
+</div>
+<div id="f-nome-wrap">
+<label for="f-nome">Seu nome</label>
+<input id="f-nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?">
+</div>
+<label for="f-email">E-mail do Google (Gmail)</label>
+<input id="f-email" type="email" autocomplete="email" placeholder="voce@gmail.com">
+<label for="f-senha">Senha</label>
+<div class="pw-wrap"><input id="f-senha" type="password" autocomplete="new-password" placeholder="Crie sua senha"><button class="eye" type="button" onclick="togglePw('f-senha',this)" aria-label="Mostrar senha">👁</button></div>
+<div id="f-conf-wrap">
+<label for="f-conf">Confirmar senha</label>
+<div class="pw-wrap"><input id="f-conf" type="password" autocomplete="new-password" placeholder="Repita a senha"><button class="eye" type="button" onclick="togglePw('f-conf',this)" aria-label="Mostrar senha">👁</button></div>
+</div>
+<div class="err" id="auth-err"></div>
+<button class="btn btn-green btn-block" id="auth-go" onclick="doAuth()" style="margin-top:8px">Criar conta e continuar</button>
+<p class="hint">O login de 1 clique do Google ainda não está conectado: a conta é criada com seu Gmail + a senha que você inventa aqui, e fica salva neste aparelho.</p>
+<button class="btn btn-ghost btn-block" onclick="showView('landing')" style="margin-top:12px">← Voltar</button>
+</div>
+</div></div>
+
+<!-- ============ ONBOARDING ============ -->
+<div class="view" id="view-onboard"><div class="wrap">
+<div class="auth-card">
+<span class="pill">Quase lá — 3 perguntas rápidas</span>
+<h2>Vamos montar sua automação</h2>
+<p class="muted">Suas respostas escolhem o especialista certo e já deixam sua primeira conversa pronta.</p>
+<label for="o-whats">Seu WhatsApp (com DDD)</label>
+<input id="o-whats" type="tel" inputmode="numeric" placeholder="Ex.: 64 99999-0000">
+<label for="o-nicho">Qual é o seu nicho?</label>
+<select id="o-nicho"></select>
+<label for="o-objetivo">Seu objetivo principal</label>
+<select id="o-objetivo">
+<option>Agendar reuniões</option>
+<option>Reativar leads parados</option>
+<option>Vender mais pelo WhatsApp</option>
+<option>Retomar clientes antigos</option>
+</select>
+<label for="o-volume">Quantos leads você conversa por mês?</label>
+<select id="o-volume">
+<option>Até 50</option>
+<option>51 a 200</option>
+<option>201 a 500</option>
+<option>Mais de 500</option>
+</select>
+<div class="err" id="onb-err"></div>
+<button class="btn btn-green btn-block" onclick="doOnboard()" style="margin-top:10px">Salvar e começar o tour</button>
+</div>
+</div></div>
+
+<!-- ============ TOUR ============ -->
+<div class="view" id="view-tour"><div class="wrap">
+<div class="tour-box">
+<div class="n" id="tour-step">PASSO 1 DE 10</div>
+<h2 id="tour-title"></h2>
+<p id="tour-text"></p>
+<div class="tour-dots" id="tour-dots"></div>
+<button class="btn btn-gold btn-block" id="tour-next" onclick="tourNext()">Próximo</button>
+<button class="btn btn-ghost btn-block" onclick="finishTour()" style="margin-top:10px">Pular tour</button>
+</div>
+</div></div>
+
+<!-- ============ APP ============ -->
+<div class="view" id="view-app"><div class="wrap">
+<div class="app-head">
+<img src="icone-192.png" alt="Reunião Certa">
+<div><h2 id="app-hello">Olá!</h2><p id="app-sub"></p></div>
+</div>
+<div class="tabbar" id="tabbar">
+<button data-pane="disparo" class="on" onclick="openPane('disparo',this)">Disparo</button>
+<button data-pane="conversas" onclick="openPane('conversas',this)">Conversas</button>
+<button data-pane="testar" onclick="openPane('testar',this)">Testar</button>
+<button data-pane="reunioes" onclick="openPane('reunioes',this)">Reuniões</button>
+<button data-pane="mais" onclick="openPane('mais',this)">Mais</button>
+</div>
+
+<div class="pane on" id="pane-disparo">
+<div class="kpis">
+<div class="kpi"><b id="k-total">0</b><span>leads na fila</span></div>
+<div class="kpi"><b id="k-sent">0</b><span>enviados hoje</span></div>
+<div class="kpi"><b id="k-left">0</b><span>faltando</span></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>Adicionar leads</h3>
+<p style="margin-top:4px">Cole um lead por linha no formato <b>Nome; número; negociação</b> — ou só nome e número. Você também pode importar um arquivo CSV.</p>
+<label for="lead-text">Colar leads</label>
+<textarea id="lead-text" rows="4" placeholder="Maria Silva; 64 99999-1111; Carta de 100 mil&#10;João Pedro; 64 98888-2222; Reativação"></textarea>
+<button class="btn btn-gold btn-block" onclick="addLeads()" style="margin-top:12px">Adicionar à fila</button>
+<label for="lead-file">Ou importar arquivo CSV</label>
+<input id="lead-file" type="file" accept=".csv,.txt" onchange="importFile(this)">
+</div>
+<div id="lead-list"></div>
+<button class="btn btn-ghost btn-block" id="clear-leads" onclick="clearLeads()" style="margin-top:14px;display:none">Limpar fila</button>
+</div>
+
+<div class="pane" id="pane-conversas">
+<label for="c-spec">Especialista ativo</label>
+<select id="c-spec" onchange="renderScripts()"></select>
+<div id="scripts"></div>
+</div>
+
+<div class="pane" id="pane-testar">
+<div class="card">
+<h3>Converse com você mesmo</h3>
+<p style="margin-top:4px">Receba no seu próprio WhatsApp a abertura do seu especialista, exatamente como seu lead vai receber.</p>
+<button class="btn btn-green btn-block" onclick="testSelf()" style="margin-top:12px">Abrir conversa no meu WhatsApp</button>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>Treino com lead simulado</h3>
+<p style="margin-top:4px">Toque numa reação do lead e veja a resposta pronta do seu especialista.</p>
+<div id="train-btns" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"></div>
+<div id="train-out"></div>
+</div>
+</div>
+
+<div class="pane" id="pane-reunioes">
+<div class="card">
+<h3>Nova reunião</h3>
+<label for="m-nome">Nome do lead</label>
+<input id="m-nome" type="text" placeholder="Nome de quem disse sim">
+<label for="m-quando">Dia e horário</label>
+<input id="m-quando" type="text" placeholder="Ex.: amanhã às 10h">
+<button class="btn btn-gold btn-block" onclick="addMeeting()" style="margin-top:12px">Salvar reunião</button>
+</div>
+<div id="meeting-list"></div>
+</div>
+
+<div class="pane" id="pane-mais">
+<div class="card">
+<h3>Minha conta</h3>
+<div id="account-info" style="margin-top:8px;line-height:1.7;font-size:15px"></div>
+<button class="btn btn-ghost btn-block" onclick="redoOnboard()" style="margin-top:12px">Editar minhas respostas</button>
+<button class="btn btn-ghost btn-block" onclick="startTour(true)" style="margin-top:10px">Refazer o tour guiado</button>
+<button class="btn btn-ghost btn-block" onclick="logout()" style="margin-top:10px">Sair da conta neste aparelho</button>
+</div>
+<div class="card" style="margin-top:14px;text-align:center">
+<img src="icone-512.png" alt="Símbolo do Reunião Certa" style="width:110px;height:110px;border-radius:24px">
+<h3 style="margin-top:10px">REUNIÃO CERTA</h3>
+<p>Conversas que viram reuniões</p>
+<p style="margin-top:10px">Azul poder <b style="color:#7ea6d8">#0A2545</b> · Dourado <b style="color:var(--gold)">#C9A86A</b> · Verde de ação <b style="color:var(--green)">#12B981</b></p>
+<p id="ver-app" style="margin-top:8px"></p>
+</div>
+</div>
+
+</div></div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const especialistas=[["Rafael","Consórcio e alavancagem"],["Bruno","Veículos"],["Camila","Imóveis"],["Jorge","Caminhões"],["Diego","Motos"],["Paulo","Agro"],["Helena","Clínicas"],["Luna","Beleza"],["Marina","Infoprodutos"],["Felipe","E-commerce"],["André","Restaurantes"],["Carla","Fitness e pilates"],["Marcos","Serviços locais"],["Beatriz","Imobiliárias"],["Eduardo","Energia solar B2B"]];
-document.getElementById("especialistas").innerHTML=especialistas.map(([n,nicho])=>`<div class="chip"><b>${n}</b><span>${nicho}</span></div>`).join("");
+const APP_VERSION = "2.0.0";
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("rc_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ localStorage.setItem("rc_"+k, JSON.stringify(v)); }
+};
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"), 3200); }
+function showView(name){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
+  $("view-"+name).classList.add("on");
+  window.scrollTo(0,0);
+  const logged = !!store.get("session", null);
+  $("sticky-cta").classList.toggle("show", name==="landing" && !logged);
+  $("top-entrar").style.display = logged ? "none" : "";
+  $("top-criar").style.display = logged ? "none" : "";
+  $("top-abrir").style.display = logged ? "" : "none";
+}
+async function sha256(txt){
+  if (crypto && crypto.subtle){ const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)); return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join(""); }
+  let h=0; for (let i=0;i<txt.length;i++){ h=(h*31 + txt.charCodeAt(i))|0; } return "h"+h;
+}
+function togglePw(id, btn){ const f=$(id); const show = f.type==="password"; f.type = show ? "text" : "password"; btn.textContent = show ? "🙈" : "👁"; }
+
+/* ---------- Especialistas e roteiros ---------- */
+const ESPEC = [
+["Rafael","Consórcio e alavancagem","consórcio","parcela que cabe no bolso, sem juros de financiamento","construir patrimônio com a carta de crédito"],
+["Bruno","Veículos","carro","trocar de carro pagando parcela justa","sair de carro novo sem se afogar em juros"],
+["Camila","Imóveis","imóvel","sair do aluguel com uma parcela planejada","conquistar a casa própria"],
+["Jorge","Caminhões","caminhão","renovar a frota sem travar o caixa","colocar um caminhão melhor na estrada"],
+["Diego","Motos","moto","sair a pé ou de ônibus pagando caro todo mês","conquistar a moto própria"],
+["Paulo","Agro","crédito rural planejado","safra apertada por falta de capital na hora certa","investir na produção com planejamento"],
+["Helena","Clínicas","tratamento","adiar o cuidado com a saúde por falta de organização financeira","fazer o tratamento com tranquilidade"],
+["Luna","Beleza","procedimento","querer se cuidar e adiar por falta de planejamento","realizar o procedimento com parcelas leves"],
+["Marina","Infoprodutos","curso","ficar para trás por não investir na própria evolução","destravar a carreira com o curso certo"],
+["Felipe","E-commerce","estoque","perder venda por falta de estoque e capital de giro","girar o estoque e vender mais"],
+["André","Restaurantes","reforma e equipamentos","perder cliente por estrutura parada no tempo","modernizar o restaurante e encher a casa"],
+["Carla","Fitness e pilates","plano de pilates","dor e sedentarismo por adiar o cuidado com o corpo","treinar com constância e viver sem dor"],
+["Marcos","Serviços locais","equipamentos","recusar serviço por falta de ferramenta e estrutura","atender mais clientes com estrutura própria"],
+["Beatriz","Imobiliárias","imóvel","cliente esperando a oportunidade certa para decidir","fechar a compra do imóvel"],
+["Eduardo","Energia solar B2B","energia solar","conta de energia alta comendo o lucro todo mês","gerar a própria energia e economizar"]
+];
+function spec(){ const p = store.get("profile", {}); const i = ESPEC.findIndex(e=>e[1]===p.nicho); return ESPEC[i<0?0:i]; }
+function roteiro(sp, nome){
+  const n = nome || "{nome}";
+  return {
+  "Abertura": `Oi, ${n}! Tudo bem? Aqui é do atendimento de ${sp[2]}. Vi que você já demonstrou interesse antes e quis te chamar porque abriu uma condição boa para ${sp[4]} — com ${sp[3]}. Posso te mostrar em 2 minutos como funciona?`,
+  "Follow-up 24h": `Oi, ${n}! Passando para saber se você conseguiu pensar sobre ${sp[2]}. A condição que te comentei continua valendo hoje. Quer que eu te mande os detalhes?`,
+  "Follow-up 48h": `${n}, vou ser direto: muita gente deixa para depois e a condição muda. Se fizer sentido para você, a gente conversa 10 minutos e você decide com tudo na mão. Topa?`,
+  "Follow-up 72h": `Oi, ${n}! Vou encerrar seu atendimento por aqui para não te incomodar. Se um dia quiser retomar o plano de ${sp[4]}, é só me chamar. Sucesso para você!`,
+  "Fechamento com 2 horários": `Perfeito, ${n}! Para te mostrar tudo com calma e sem compromisso, consigo te atender em dois horários: amanhã às 10h ou às 15h. Qual fica melhor para você?`,
+  "Confirmação": `Fechado, ${n}! Nossa reunião está marcada. Te mando um lembrete antes do horário. Se precisar remarcar, é só me avisar por aqui.`,
+  "Lembrete": `Oi, ${n}! Só confirmando nossa reunião de hoje. Estou preparando tudo para te mostrar. Até já!`,
+  "Objeção: está caro": `Entendo, ${n}. É justamente por isso que a conversa vale a pena: a ideia é encaixar em ${sp[3]}, sem apertar seu mês. Na reunião eu te mostro os números com calma e você decide.`,
+  "Objeção: não tenho dinheiro agora": `Sem problema, ${n}. Planejar não é pagar tudo agora — é começar do tamanho que cabe hoje. Na reunião eu te mostro por onde começar sem comprometer seu orçamento.`,
+  "Objeção: vou pensar": `Claro, ${n}, pensar é importante. Só me diz: o que exatamente você quer avaliar — o valor, o prazo ou como funciona? Assim eu te mando a informação certa e você decide tranquilo.`,
+  "Objeção: não confio": `Justo, ${n}. Por isso eu proponho uma conversa curta, com tudo explicado e por escrito, sem compromisso. Você avalia com calma e só avança se fizer sentido.`,
+  "Objeção: agora não é o momento": `Entendo. Só considera uma coisa: condição boa não espera o momento perfeito. A gente pode deixar tudo desenhado agora para você aproveitar quando decidir. Quer que eu te mostre?`,
+  "Objeção: já tenho / já faço": `Ótimo, ${n}! Quem já começou está na frente. Na conversa eu te mostro como potencializar o que você já tem — muita gente se surpreende com a diferença.`,
+  "Objeção: manda por aqui mesmo": `Mando sim, ${n}! Te passo o resumo agora. Só que os detalhes que mudam o resultado eu explico melhor na conversa de 10 minutos — por isso te ofereço os dois horários. Qual prefere?`,
+  "Objeção: não tenho tempo": `Te entendo, ${n}, tempo é o bem mais curto. Por isso a conversa é de 10 minutos, no horário que você escolher, e já resolve tudo. Amanhã às 10h ou às 15h?`
+  };
+}
+</script>
+
+<script>
+/* ---------- Auth ---------- */
+let authM = "signup";
+function goAuth(mode){
+  if (store.get("session", null)){ openApp(); return; }
+  authMode(mode || "signup"); showView("auth");
+}
+function authMode(mode){
+  authM = mode;
+  $("tab-signup").classList.toggle("on", mode==="signup");
+  $("tab-login").classList.toggle("on", mode==="login");
+  $("f-nome-wrap").style.display = mode==="signup" ? "" : "none";
+  $("f-conf-wrap").style.display = mode==="signup" ? "" : "none";
+  $("auth-title").textContent = mode==="signup" ? "Criar sua conta" : "Bem-vindo de volta";
+  $("auth-sub").textContent = mode==="signup"
+    ? "Use seu e-mail do Google (Gmail) e crie sua própria senha agora. Ela fica guardada neste aparelho, protegida por hash."
+    : "Entre com seu Gmail e a senha que você criou neste aparelho.";
+  $("auth-go").textContent = mode==="signup" ? "Criar conta e continuar" : "Entrar no aplicativo";
+  $("auth-err").textContent = "";
+}
+async function doAuth(){
+  const email = $("f-email").value.trim().toLowerCase();
+  const senha = $("f-senha").value;
+  const err = $("auth-err");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = "Digite um e-mail válido (seu Gmail)."; return; }
+  if (senha.length < 6){ err.textContent = "A senha precisa de pelo menos 6 caracteres."; return; }
+  const hash = await sha256(email + "::" + senha);
+  const acc = store.get("account", null);
+  if (authM === "signup"){
+    const nome = $("f-nome").value.trim();
+    if (!nome){ err.textContent = "Digite seu nome para criar a conta."; return; }
+    if ($("f-conf").value !== senha){ err.textContent = "A confirmação não bate com a senha."; return; }
+    store.set("account", { nome, email, hash });
+    store.set("session", { email, ts: Date.now() });
+    showView("onboard");
+  } else {
+    if (!acc || acc.email !== email || acc.hash !== hash){ err.textContent = "E-mail ou senha não conferem neste aparelho. Confira os dados ou crie a conta."; return; }
+    store.set("session", { email, ts: Date.now() });
+    const p = store.get("profile", null);
+    if (!p || !p.nicho){ showView("onboard"); } else if (!p.tourDone){ startTour(false); } else { openApp(); }
+  }
+}
+function logout(){ localStorage.removeItem("rc_session"); showView("landing"); toast("Você saiu. Até logo!"); }
+
+/* ---------- Onboarding ---------- */
+function fillNiches(sel){
+  sel.innerHTML = ESPEC.map(e=>`<option value="${e[1]}">${e[0]} — ${e[1]}</option>`).join("");
+}
+function doOnboard(){
+  const whats = $("o-whats").value.replace(/\D/g,"");
+  if (whats.length < 10){ $("onb-err").textContent = "Digite seu WhatsApp com DDD."; return; }
+  const acc = store.get("account", {});
+  store.set("profile", {
+    nome: acc.nome || "", email: acc.email || "",
+    whats, nicho: $("o-nicho").value, objetivo: $("o-objetivo").value, volume: $("o-volume").value,
+    tourDone: false
+  });
+  startTour(false);
+}
+function redoOnboard(){
+  const p = store.get("profile", {});
+  $("o-whats").value = p.whats || ""; $("o-nicho").value = p.nicho || ESPEC[0][1];
+  if (p.objetivo) $("o-objetivo").value = p.objetivo;
+  if (p.volume) $("o-volume").value = p.volume;
+  showView("onboard");
+}
+
+/* ---------- Tour ---------- */
+const TOUR = [
+["Bem-vindo ao Reunião Certa", "Em 10 passos rápidos você conhece a ferramenta inteira — e já sai daqui conversando, com a automação do seu nicho pronta."],
+["Disparo", "É aqui que sua lista vira conversa. Cole ou importe os leads e a fila monta sozinha, um a um, no seu ritmo — sem clique para todos e sem risco para o seu número."],
+["Contatos na fila", "Cada lead guarda nome, número e negociação. Você abre a conversa dele no seu WhatsApp já com a mensagem personalizada pronta."],
+["Conversas", "O roteiro completo do seu especialista mora aqui: abertura, follow-ups de 24h, 48h e 72h e respostas para as 8 objeções mais comuns — tudo para copiar e enviar."],
+["Reuniões", "Quem diz sim vira reunião marcada nesta aba, com a mensagem de confirmação pronta. Nada de lead quente perdido no meio da conversa."],
+["Testar", "Antes de falar com qualquer lead, você testa tudo no seu próprio número e treina com um lead simulado. Zero risco, total confiança."],
+["Seu especialista", "Suas respostas escolheram o especialista do seu nicho. Ele escreve a abertura, conduz as objeções e fecha sempre com dois horários."],
+["Especialistas", "São 15 especialistas, um por nicho — todos com o mesmo método: abertura certa, follow-up no tempo certo e fechamento com dois horários."],
+["Disparo protegido", "Rodadas curtas, pausas entre envios e confirmação um a um. É esse cuidado que mantém seu número saudável enquanto você conversa."],
+["Agora converse com você mesmo", "Chegou a hora: abra a conversa no seu próprio WhatsApp e receba a abertura do seu especialista, igualzinho ao que seu lead vai receber."]
+];
+let tourIdx = 0, tourFromApp = false;
+function startTour(fromApp){
+  tourFromApp = !!fromApp; tourIdx = 0; renderTour(); showView("tour");
+}
+function renderTour(){
+  const p = store.get("profile", {});
+  const sp = spec();
+  $("tour-step").textContent = `PASSO ${tourIdx+1} DE ${TOUR.length}`;
+  let title = TOUR[tourIdx][0], text = TOUR[tourIdx][1];
+  if (tourIdx === 0 && p.nome) title = `Bem-vindo ao Reunião Certa, ${p.nome.split(" ")[0]}`;
+  if (tourIdx === 6) text = `Suas respostas escolheram ${sp[0]}, especialista em ${sp[1]}. Ele escreve a abertura, conduz as objeções e fecha sempre com dois horários.`;
+  if (tourIdx === 9) text = `Chegou a hora: abra a conversa no seu próprio WhatsApp e receba a abertura de ${sp[0]}, igualzinho ao que seu lead vai receber. Ao concluir, sua automação fica salva e ativa.`;
+  $("tour-title").textContent = title; $("tour-text").textContent = text;
+  $("tour-dots").innerHTML = TOUR.map((_,i)=>`<i class="${i<=tourIdx?'on':''}"></i>`).join("");
+  $("tour-next").textContent = tourIdx === TOUR.length-1 ? "Concluir e abrir o Testar" : "Próximo";
+}
+function tourNext(){ if (tourIdx < TOUR.length-1){ tourIdx++; renderTour(); } else { finishTour(); } }
+function finishTour(){
+  const p = store.get("profile", {}); p.tourDone = true; store.set("profile", p);
+  openApp("testar"); toast("Automação do seu nicho ativa. Bom trabalho!");
+}
+
+/* ---------- App ---------- */
+function openApp(pane){
+  const p = store.get("profile", {}); const sp = spec();
+  $("app-hello").textContent = `Olá, ${(p.nome||"").split(" ")[0] || "tudo bem"}`;
+  $("app-sub").textContent = `Especialista ativo: ${sp[0]} · ${sp[1]}`;
+  fillNiches($("c-spec")); $("c-spec").value = p.nicho || ESPEC[0][1];
+  renderScripts(); renderLeads(); renderMeetings(); renderTrain(); renderAccount();
+  showView("app");
+  if (pane) openPane(pane, document.querySelector(`#tabbar button[data-pane="${pane}"]`));
+}
+function openPane(name, btn){
+  document.querySelectorAll(".pane").forEach(x=>x.classList.remove("on"));
+  $("pane-"+name).classList.add("on");
+  document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("on", b.dataset.pane===name));
+  window.scrollTo(0,0);
+}
+function copyText(txt, btn){
+  const done = ()=>{ if(btn){ const o=btn.textContent; btn.textContent="Copiado ✓"; setTimeout(()=>btn.textContent=o,1500); } };
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt, done)); } else fallbackCopy(txt, done);
+}
+function fallbackCopy(txt, done){ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(e){} ta.remove(); done(); }
+function renderScripts(){
+  const sel = $("c-spec").value;
+  const p = store.get("profile", {}); p.nicho = sel; store.set("profile", p);
+  const i = ESPEC.findIndex(e=>e[1]===sel); const sp = ESPEC[i<0?0:i];
+  $("app-sub").textContent = `Especialista ativo: ${sp[0]} · ${sp[1]}`;
+  const r = roteiro(sp, p.nome ? "{nome}" : "{nome}");
+  $("scripts").innerHTML = Object.entries(r).map(([k,v])=>`
+    <div class="script"><h4>${k}</h4><p>${v.replace(/</g,"&lt;")}</p>
+    <div class="row"><button class="btn btn-gold btn-sm" onclick='copyText(${JSON.stringify(v)}, this)'>Copiar texto</button></div></div>`).join("");
+}
+function digits(num){ let d = String(num||"").replace(/\D/g,""); if (d && !d.startsWith("55")) d = "55"+d; return d; }
+function waLink(num, text){ return `https://wa.me/${digits(num)}?text=${encodeURIComponent(text)}`; }
+
+/* Leads / disparo */
+function leads(){ return store.get("leads", []); }
+function sentToday(){ const s = store.get("sent", {day:"", count:0}); const today = new Date().toDateString(); return s.day===today ? s.count : 0; }
+function bumpSent(){ const today = new Date().toDateString(); const s = store.get("sent", {day:today, count:0}); store.set("sent", { day: today, count: (s.day===today ? s.count : 0) + 1 }); }
+function addLeads(){
+  const lines = $("lead-text").value.split(/\n/).map(l=>l.trim()).filter(Boolean);
+  if (!lines.length){ toast("Cole pelo menos um lead."); return; }
+  const cur = leads(); const seen = new Set(cur.map(l=>l.num));
+  let added = 0;
+  lines.forEach(l=>{
+    const parts = l.split(/[;,\t]/).map(x=>x.trim());
+    const nome = parts[0] || "Lead";
+    const num = digits(parts[1] || "");
+    if (num.length < 12 || seen.has(num)) return;
+    seen.add(num); cur.push({ nome, num, neg: parts[2] || "", done:false }); added++;
+  });
+  store.set("leads", cur); $("lead-text").value = "";
+  renderLeads(); toast(added ? `${added} lead(s) adicionados à fila.` : "Nenhum lead novo (número inválido ou repetido).");
+}
+function importFile(input){
+  const f = input.files && input.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = ()=>{ $("lead-text").value = String(rd.result||"").split(/\n/).slice(0,500).join("\n"); addLeads(); };
+  rd.readAsText(f); input.value = "";
+}
+function renderLeads(){
+  const cur = leads(); const left = cur.filter(l=>!l.done).length;
+  $("k-total").textContent = cur.length; $("k-sent").textContent = sentToday(); $("k-left").textContent = left;
+  $("clear-leads").style.display = cur.length ? "" : "none";
+  const sp = spec(); const r = roteiro(sp, "");
+  $("lead-list").innerHTML = cur.map((l,idx)=>{
+    const msg = roteiro(sp, l.nome)["Abertura"];
+    return `<div class="lead ${l.done?'done':''}"><div class="info"><b>${l.nome.replace(/</g,"&lt;")}</b><span>+${l.num}${l.neg ? " · "+l.neg.replace(/</g,"&lt;") : ""}</span></div>
+    ${l.done ? '<span style="color:var(--green);font-weight:700">Enviado ✓</span>' :
+    `<a class="btn btn-green btn-sm" target="_blank" rel="noopener" href="${waLink(l.num, msg)}" onclick="markSent(${idx})">Abrir e enviar</a>`}</div>`;
+  }).join("") || '<p style="color:var(--muted);margin-top:14px">Sua fila está vazia. Cole os primeiros leads acima para começar.</p>';
+}
+function markSent(idx){ const cur = leads(); if (cur[idx]){ cur[idx].done = true; store.set("leads", cur); bumpSent(); setTimeout(renderLeads, 600); } }
+function clearLeads(){ store.set("leads", []); renderLeads(); }
+
+/* Testar */
+function testSelf(){
+  const p = store.get("profile", {}); const sp = spec();
+  const msg = roteiro(sp, (p.nome||"").split(" ")[0] || "você")["Abertura"];
+  window.open(waLink(p.whats || "", msg), "_blank");
+}
+const TRAIN = [
+["“Está caro”","Objeção: está caro"],["“Vou pensar”","Objeção: vou pensar"],["“Não tenho dinheiro agora”","Objeção: não tenho dinheiro agora"],
+["“Não confio”","Objeção: não confio"],["“Agora não é o momento”","Objeção: agora não é o momento"],["“Manda por aqui mesmo”","Objeção: manda por aqui mesmo"],
+["“Não tenho tempo”","Objeção: não tenho tempo"],["“Quero fechar!”","Fechamento com 2 horários"]
+];
+function renderTrain(){
+  $("train-btns").innerHTML = TRAIN.map((t,i)=>`<button class="btn btn-ghost btn-sm" onclick="trainAnswer(${i})">${t[0]}</button>`).join("");
+}
+function trainAnswer(i){
+  const sp = spec(); const r = roteiro(sp, "lead");
+  const key = TRAIN[i][1]; const txt = r[key] || r["Abertura"];
+  $("train-out").innerHTML = `<div class="script"><h4>Resposta do ${sp[0]}</h4><p>${txt.replace(/</g,"&lt;")}</p>
+  <div class="row"><button class="btn btn-gold btn-sm" onclick='copyText(${JSON.stringify(txt)}, this)'>Copiar resposta</button></div></div>`;
+}
+
+/* Reuniões */
+function addMeeting(){
+  const nome = $("m-nome").value.trim(); const quando = $("m-quando").value.trim();
+  if (!nome || !quando){ toast("Preencha nome e horário da reunião."); return; }
+  const ms = store.get("meetings", []); ms.unshift({ nome, quando }); store.set("meetings", ms);
+  $("m-nome").value = ""; $("m-quando").value = ""; renderMeetings(); toast("Reunião salva. Parabéns pelo sim!");
+}
+function renderMeetings(){
+  const ms = store.get("meetings", []);
+  const sp = spec();
+  $("meeting-list").innerHTML = ms.map(m=>{
+    const conf = `Oi, ${m.nome}! Confirmando nossa reunião ${m.quando}. Qualquer imprevisto, me avisa por aqui. Até lá!`;
+    return `<div class="script"><h4>${m.nome.replace(/</g,"&lt;")} · ${m.quando.replace(/</g,"&lt;")}</h4><p>${conf}</p>
+    <div class="row"><button class="btn btn-gold btn-sm" onclick='copyText(${JSON.stringify(conf)}, this)'>Copiar confirmação</button></div></div>`;
+  }).join("") || '<p style="color:var(--muted);margin-top:14px">Nenhuma reunião ainda. A primeira nasce na aba Disparo.</p>';
+}
+function renderAccount(){
+  const a = store.get("account", {}); const p = store.get("profile", {});
+  $("account-info").innerHTML =
+    `<b>Nome:</b> ${a.nome||"-"}<br><b>E-mail:</b> ${a.email||"-"}<br><b>WhatsApp:</b> ${p.whats||"-"}<br>`+
+    `<b>Nicho:</b> ${p.nicho||"-"}<br><b>Objetivo:</b> ${p.objetivo||"-"}<br><b>Volume mensal:</b> ${p.volume||"-"}<br>`+
+    `<b>Tour guiado:</b> ${p.tourDone ? "concluído" : "pendente"}`;
+}
+
+/* ---------- Init ---------- */
+$("especialistas").innerHTML = ESPEC.map(e=>`<div class="chip"><b>${e[0]}</b><span>${e[1]}</span></div>`).join("");
+fillNiches($("o-nicho")); fillNiches($("c-spec"));
+$("ver-landing").textContent = "Versão " + APP_VERSION;
+$("ver-app").textContent = "Versão " + APP_VERSION + " · Atualizações automáticas ativadas";
+if (store.get("session", null)){
+  const p = store.get("profile", null);
+  if (!p || !p.nicho){ showView("onboard"); }
+  else if (!p.tourDone){ startTour(false); }
+  else { openApp(); }
+} else { showView("landing"); }
+
+/* ---------- Atualização automática (PWA) ---------- */
+if ("serviceWorker" in navigator){
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", ()=>{
+    if (reloading) return; reloading = true;
+    toast("Nova versão recebida. Atualizando o aplicativo…");
+    setTimeout(()=>location.reload(), 700);
+  });
+  window.addEventListener("load", async ()=>{
+    try{
+      const reg = await navigator.serviceWorker.register("sw.js");
+      const check = ()=>{ reg.update().catch(()=>{}); };
+      check();
+      setInterval(check, 30*60*1000);
+      document.addEventListener("visibilitychange", ()=>{ if (!document.hidden) check(); });
+    }catch(e){}
+  });
+}
 </script>
 </body>
 </html>
