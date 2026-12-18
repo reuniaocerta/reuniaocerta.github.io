@@ -414,9 +414,21 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 </div>
 
 <div class="pane" id="pane-conversas">
-<label for="c-spec">Especialista ativo</label>
+<div class="card">
+<h3>Reprospecção inteligente</h3>
+<p style="margin-top:4px">Cole aqui a conversa que você já teve com o contato. A ferramenta lê o que ele disse, identifica o momento da conversa e entrega a próxima fala certa do seu especialista, pronta para enviar.</p>
+<label for="an-text">Conversa com o contato</label>
+<textarea id="an-text" rows="5" placeholder="Cole aqui as últimas mensagens trocadas com esse contato"></textarea>
+<label for="an-lead">Enviar a resposta para</label>
+<select id="an-lead"><option value="">Só gerar a resposta</option></select>
+<button class="btn btn-green btn-block" onclick="analyzeChat()" style="margin-top:12px">Ler a conversa e gerar a próxima fala</button>
+<div id="an-out"></div>
+</div>
+<div class="card" style="margin-top:14px">
+<label for="c-spec" style="margin-top:0">Especialista ativo</label>
 <select id="c-spec" onchange="renderScripts()"></select>
 <div id="scripts"></div>
+</div>
 </div>
 
 <div class="pane" id="pane-testar">
@@ -447,6 +459,13 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 
 <div class="pane" id="pane-mais">
 <div class="card">
+<h3>WhatsApp conectado à IA</h3>
+<p style="margin-top:6px"><span style="display:inline-block;background:rgba(201,168,106,.15);border:1px solid var(--gold);color:var(--gold);font-weight:800;font-size:12px;border-radius:999px;padding:4px 10px;letter-spacing:.06em">STATUS: NÃO CONECTADO AINDA</span></p>
+<p style="margin-top:8px">Quando seu número estiver ligado pela <b>API oficial do WhatsApp Business da Meta</b>, a IA passa a ler a conversa de cada contato da sua lista, responder com o roteiro do seu especialista e fazer os retornos de 24h, 48h e 72h sozinha, enquanto você só acompanha e entra nas reuniões.</p>
+<p style="margin-top:8px"><b>Para conectar, são 3 passos:</b><br>1. Fale com o Zé no Muse e peça a conexão oficial do WhatsApp.<br>2. Gere os códigos de acesso na sua conta da Meta, com a orientação dele passo a passo.<br>3. Cole os códigos no formulário seguro que ele te envia. Nunca cole códigos em conversa comum.</p>
+<p style="margin-top:8px">Enquanto a conexão oficial não chega, use a <b>Reprospecção inteligente</b> na aba Conversas: cole a conversa, receba a próxima fala certa e envie com um toque. É o mesmo cérebro, com você confirmando cada envio.</p>
+</div>
+<div class="card" style="margin-top:14px">
 <h3>Minha conta</h3>
 <div id="account-info" style="margin-top:8px;line-height:1.7;font-size:15px"></div>
 <button class="btn btn-ghost btn-block" onclick="redoOnboard()" style="margin-top:12px">Editar minhas respostas</button>
@@ -467,7 +486,7 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = "2.3.0";
+const APP_VERSION = "2.4.0";
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d){ try{ const v = localStorage.getItem("rc_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
@@ -692,17 +711,53 @@ function importFile(input){
   rd.onload = ()=>{ $("lead-text").value = String(rd.result||"").split(/\n/).slice(0,500).join("\n"); addLeads(); };
   rd.readAsText(f); input.value = "";
 }
+const STAGES = { novo:"Abertura", s24:"Retorno 24h", s48:"Retorno 48h", s72:"Retorno 72h", fechar:"Fechamento com 2 horários" };
+function setStage(idx, val){ const cur = leads(); if (cur[idx]){ cur[idx].stage = val; cur[idx].done = false; store.set("leads", cur); renderLeads(); } }
 function renderLeads(){
   const cur = leads(); const left = cur.filter(l=>!l.done).length;
   $("k-total").textContent = cur.length; $("k-sent").textContent = sentToday(); $("k-left").textContent = left;
   $("clear-leads").style.display = cur.length ? "" : "none";
-  const sp = spec(); const r = roteiro(sp, "");
+  const sp = spec();
+  const opts = Object.entries(STAGES).map(([v])=>v);
   $("lead-list").innerHTML = cur.map((l,idx)=>{
-    const msg = roteiro(sp, l.nome)["Abertura"];
-    return `<div class="lead ${l.done?'done':''}"><div class="info"><b>${l.nome.replace(/</g,"&lt;")}</b><span>+${l.num}${l.neg ? " · "+l.neg.replace(/</g,"&lt;") : ""}</span></div>
+    const st = STAGES[l.stage] ? l.stage : "novo";
+    const msg = roteiro(sp, l.nome)[STAGES[st]] || roteiro(sp, l.nome)["Abertura"];
+    const sel = `<select onchange="setStage(${idx}, this.value)" style="width:auto;padding:7px 9px;font-size:13px;margin-top:6px">${opts.map(v=>`<option value="${v}" ${v===st?"selected":""}>${STAGES[v]}</option>`).join("")}</select>`;
+    return `<div class="lead ${l.done?'done':''}"><div class="info"><b>${l.nome.replace(/</g,"&lt;")}</b><span>+${l.num}${l.neg ? " · "+l.neg.replace(/</g,"&lt;") : ""}</span>${sel}</div>
     ${l.done ? '<span style="color:var(--green);font-weight:700">Enviado ✓</span>' :
     `<a class="btn btn-green btn-sm" target="_blank" rel="noopener" href="${waLink(l.num, msg)}" onclick="markSent(${idx})">Abrir e enviar</a>`}</div>`;
   }).join("") || '<p style="color:var(--muted);margin-top:14px">Sua fila está vazia. Cole os primeiros leads acima para começar.</p>';
+  fillAnalyzeLeads();
+}
+function fillAnalyzeLeads(){
+  const sel = $("an-lead"); if (!sel) return;
+  const cur = leads(); const prev = sel.value;
+  sel.innerHTML = '<option value="">Só gerar a resposta</option>' + cur.map((l,idx)=>`<option value="${idx}">${l.nome.replace(/</g,"&lt;")} · +${l.num}</option>`).join("");
+  if (prev) sel.value = prev;
+}
+function analyzeChat(){
+  const raw = $("an-text").value.trim();
+  const t = raw.toLowerCase();
+  const cur = leads(); const idx = $("an-lead").value;
+  const lead = idx !== "" ? cur[Number(idx)] : null;
+  const sp = spec(); const r = roteiro(sp, lead ? lead.nome : "{nome}");
+  const keys = Object.keys(r);
+  const find = frag => keys.find(k=>k.toLowerCase().includes(frag));
+  let key = null, stage = "";
+  if (!raw){ key = "Retorno 24h"; stage = "Sem resposta ainda: hora do retorno de 24h"; }
+  else if (/(quero|fechar|topo|aceito|pode marcar|vamos marcar)/.test(t)){ key = "Fechamento com 2 horários"; stage = "Lead quente: pronto para marcar a reunião"; }
+  else if (/(caro|preço|preco|valor|desconto|parcel)/.test(t) && find("caro")){ key = find("caro"); stage = "Objeção de preço identificada"; }
+  else if (/(pensar|vou ver|depois vejo|analisar)/.test(t) && find("vou pensar")){ key = find("vou pensar"); stage = "Objeção vou pensar identificada"; }
+  else if (/(dinheiro|sem grana|apertado|não tenho como pagar|nao tenho como)/.test(t) && find("dinheiro")){ key = find("dinheiro"); stage = "Objeção de dinheiro identificada"; }
+  else if (/(confio|golpe|seguro isso|é confiável|e confiavel)/.test(t) && find("confio")){ key = find("confio"); stage = "Objeção de confiança identificada"; }
+  else if (/(tempo|corrido|ocupado|semana que vem)/.test(t) && find("tempo")){ key = find("tempo"); stage = "Objeção de tempo identificada"; }
+  else if (/(agora não|agora nao|não é o momento|nao e o momento|depois)/.test(t) && find("momento")){ key = find("momento"); stage = "Objeção de momento identificada"; }
+  else if (/(manda por aqui|por mensagem|não quero reunião|nao quero reuniao|sem reunião)/.test(t) && find("manda por aqui")){ key = find("manda por aqui"); stage = "Lead quer tudo por mensagem"; }
+  else { key = "Retorno 24h"; stage = "Conversa aberta, sem objeção clara: seguir com retorno de 24h"; }
+  const txt = r[key] || r["Abertura"];
+  const sendBtn = lead ? `<a class="btn btn-green btn-sm" target="_blank" rel="noopener" href="${waLink(lead.num, txt)}">Enviar para ${lead.nome.replace(/</g,"&lt;")}</a>` : "";
+  $("an-out").innerHTML = `<div class="script"><h4>${stage}</h4><p>${txt.replace(/</g,"&lt;")}</p>
+  <div class="row"><button class="btn btn-gold btn-sm" onclick='copyText(${JSON.stringify(txt)}, this)'>Copiar resposta</button>${sendBtn}</div></div>`;
 }
 function markSent(idx){ const cur = leads(); if (cur[idx]){ cur[idx].done = true; store.set("leads", cur); bumpSent(); setTimeout(renderLeads, 600); } }
 function clearLeads(){ store.set("leads", []); renderLeads(); }
