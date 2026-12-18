@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Reunião Certa — Conversas que viram reuniões</title>
-<meta name="description" content="Reunião Certa: transforme sua lista de leads parada no WhatsApp em reuniões marcadas. 15 especialistas, roteiro completo por nicho, disparo protegido e follow-up pronto.">
+<title>Reunião Certa: Conversas que viram reuniões</title>
+<meta name="description" content="Reunião Certa: transforme sua lista de leads parada no WhatsApp em reuniões marcadas. 15 especialistas, roteiro completo por nicho, disparo protegido e retorno programado pronto.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Reunião Certa">
-<meta property="og:title" content="Reunião Certa — Conversas que viram reuniões">
+<meta property="og:title" content="Reunião Certa: Conversas que viram reuniões">
 <meta property="og:description" content="Sua lista de leads, virando reunião marcada. 15 especialistas e roteiro completo por nicho.">
 <meta property="og:image" content="https://reuniaocerta.github.io/capa-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Reunião Certa — Conversas que viram reuniões">
+<meta name="twitter:title" content="Reunião Certa: Conversas que viram reuniões">
 <meta name="twitter:image" content="https://reuniaocerta.github.io/capa-1200x630.png">
 <meta name="theme-color" content="#0a2545">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
@@ -120,6 +120,33 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:v
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#0e3a2a;border:1px solid var(--green);color:#dffbef;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:760px){.sticky-cta.show{display:flex}.wrap{padding-bottom:110px}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero>*{animation:fadeUp .7s ease both}
+.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}.hero>*:nth-child(4){animation-delay:.24s}.hero>*:nth-child(5){animation-delay:.32s}.hero>*:nth-child(6){animation-delay:.4s}
+.btn{box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.btn-gold:hover,.btn-green:hover{filter:brightness(1.07)}
+.card{transition:transform .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+section h2{position:relative;padding-bottom:12px}
+section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.video-card{margin-top:26px;background:linear-gradient(180deg,#0e3159,var(--panel));border:1px solid var(--gold);border-radius:22px;padding:18px;box-shadow:0 0 0 4px rgba(201,168,106,.10),0 30px 70px rgba(0,0,0,.5)}
+.video-card .n{color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.14em}
+.video-card h3{font-size:clamp(20px,3.4vw,26px);margin:8px 0 4px}
+.video-card p{color:var(--muted);line-height:1.5;font-size:15px}
+.video-frame{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#04101f}
+.video-frame video{width:100%;height:auto;display:block;aspect-ratio:16/9}
+@media(max-width:760px){
+  .brand small{display:none}
+  .topbar-in{padding:10px 14px;gap:8px}
+  .topbar .btn-sm{padding:8px 12px;font-size:13px}
+  .hero{padding-top:30px}
+  .cta-row .btn{min-width:100%}
+  .kpis{grid-template-columns:repeat(3,1fr);gap:8px}
+  .kpi b{font-size:19px}
+  .auth-card{margin:22px auto;padding:22px 18px}
+  .video-card{padding:14px}
+  input,select,textarea{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -137,21 +164,27 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:v
 <div class="hero">
 <span class="pill">Plataforma de conversa e agendamento no WhatsApp</span>
 <h1>Sua lista de leads está parada. <em>Ela podia estar virando reunião.</em></h1>
-<p class="sub">Todo dia, contatos que já demonstraram interesse esfriam no seu WhatsApp porque ninguém chamou de novo, do jeito certo, na hora certa. O <b>Reunião Certa</b> pega essa lista, conduz cada conversa com um <b>roteiro profissional completo</b> e transforma resposta em <b>reunião marcada</b> — sem improviso e sem colocar seu número em risco.</p>
+<p class="sub">Todo dia, contatos que já demonstraram interesse esfriam no seu WhatsApp porque ninguém chamou de novo, do jeito certo, na hora certa. O <b>Reunião Certa</b> pega essa lista, conduz cada conversa com um <b>roteiro profissional completo</b> e transforma resposta em <b>reunião marcada</b>, sem improviso e sem colocar seu número em risco.</p>
 <div class="cta-row">
 <button class="btn btn-green" onclick="goAuth('signup')">Criar minha conta grátis</button>
-<button class="btn btn-ghost" onclick="goAuth('login')">Já tenho conta — entrar</button>
+<button class="btn btn-ghost" onclick="goAuth('login')">Já tenho conta, entrar</button>
 </div>
 <p class="micro">Leva menos de 1 minuto. Você responde 3 perguntas, faz o tour guiado e já sai conversando.</p>
-<img class="capa" src="capa.webp" alt="Reunião Certa — Conversas que viram reuniões">
+<img class="capa" src="capa.webp" alt="Reunião Certa: Conversas que viram reuniões">
+<div class="video-card">
+<div class="n">VEJA FUNCIONANDO</div>
+<h3>Da lista parada à reunião marcada, em segundos</h3>
+<p>Assista ao resumo animado de como a automação nasce: a lista entra, o especialista assume a conversa, a objeção é respondida com o roteiro e a reunião é marcada.</p>
+<div class="video-frame"><video src="mini.mp4" poster="capa.webp" autoplay muted loop playsinline preload="metadata" aria-label="Mini vídeo animado de como criar automações no Reunião Certa"></video></div>
+</div>
 </div>
 
 <section>
 <h2>O problema não é falta de lead. <em>É falta de conversa.</em></h2>
-<p>Lead parado não compra. Quem volta a conversar com método — abertura certa, follow-up no tempo certo e fechamento com dois horários — marca reunião. Quem improvisa, é ignorado. O Reunião Certa foi desenhado para você nunca mais travar na pergunta “o que eu mando agora?”.</p>
+<p>Lead parado não compra. Quem volta a conversar com método, com abertura certa, retorno no tempo certo e fechamento com dois horários, marca reunião. Quem improvisa, é ignorado. O Reunião Certa foi desenhado para você nunca mais travar na pergunta “o que eu mando agora?”.</p>
 <div class="steps">
 <div class="card"><div class="n">PASSO 1</div><h3>Sua lista entra</h3><p>Cole ou importe seus contatos. Nome, número e negociação viram uma fila de disparo personalizada, um a um, no seu ritmo.</p></div>
-<div class="card"><div class="n">PASSO 2</div><h3>O especialista conduz</h3><p>Escolha o especialista do seu nicho: ele traz abertura, follow-ups de 24h, 48h e 72h e respostas prontas para as 8 objeções mais comuns.</p></div>
+<div class="card"><div class="n">PASSO 2</div><h3>O especialista conduz</h3><p>Escolha o especialista do seu nicho: ele traz abertura, retornos programados de 24h, 48h e 72h e respostas prontas para as 8 objeções mais comuns.</p></div>
 <div class="card"><div class="n">PASSO 3</div><h3>Vira reunião</h3><p>Cada resposta do lead tem a próxima fala pronta. Quem diz sim vira reunião marcada, com mensagem de confirmação pronta para enviar.</p></div>
 </div>
 </section>
@@ -159,33 +192,33 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:v
 <section>
 <h2>Tudo o que você recebe <em>ao criar a conta</em></h2>
 <ul class="check">
-<li><b>✓ 15 especialistas, um por nicho</b> — consórcio, veículos, imóveis, caminhões, motos, agro, clínicas, beleza, infoprodutos, e-commerce, restaurantes, fitness, serviços locais, imobiliárias e energia solar.</li>
-<li><b>✓ Roteiro completo de conversa</b> — abertura, follow-ups, quebra de objeções, fechamento com 2 horários, confirmação e lembrete. Nada de mensagem solta.</li>
-<li><b>✓ Disparo protegido</b> — fila um a um pelo seu próprio WhatsApp, com rodadas e pausas, para conversar sem queimar seu número.</li>
-<li><b>✓ Treino antes de ir para o lead</b> — teste a conversa no seu próprio número e treine com um lead simulado antes de disparar de verdade.</li>
-<li><b>✓ Tour guiado na primeira entrada</b> — em 10 passos você conhece a ferramenta inteira e já sai com a automação do seu nicho montada.</li>
+<li><b>✓ 15 especialistas, um por nicho:</b> consórcio, veículos, imóveis, caminhões, motos, agro, clínicas, beleza, infoprodutos, comércio online, restaurantes, fitness, serviços locais, imobiliárias e energia solar.</li>
+<li><b>✓ Roteiro completo de conversa:</b> abertura, retornos programados, quebra de objeções, fechamento com 2 horários, confirmação e lembrete. Nada de mensagem solta.</li>
+<li><b>✓ Disparo protegido:</b> fila um a um pelo seu próprio WhatsApp, com rodadas e pausas, para conversar sem queimar seu número.</li>
+<li><b>✓ Treino antes de ir para o lead:</b> teste a conversa no seu próprio número e treine com um lead simulado antes de disparar de verdade.</li>
+<li><b>✓ Tour guiado na primeira entrada:</b> em 10 passos você conhece a ferramenta inteira e já sai com a automação do seu nicho montada.</li>
 </ul>
 </section>
 
 <section>
 <h2>Um especialista para cada nicho</h2>
-<p>Cada um com abertura, follow-ups, 8 respostas de objeção e roteiro de reunião.</p>
+<p>Cada um com abertura, retornos programados, 8 respostas de objeção e roteiro de reunião.</p>
 <div class="grid" id="especialistas"></div>
 </section>
 
 <section class="faq">
 <h2>Perguntas rápidas</h2>
-<details><summary>Preciso baixar algum aplicativo?</summary><p>Não. O Reunião Certa roda no navegador e pode ser instalado na tela inicial do celular, como um aplicativo — ícone próprio, abertura em tela cheia.</p></details>
-<details><summary>O disparo é automático e pode bloquear meu número?</summary><p>Não é um clique para todos. A fila é um a um, pelo seu próprio WhatsApp, com rodadas e intervalos que você controla. Você confere e confirma cada envio — é esse cuidado que protege seu número.</p></details>
+<details><summary>Preciso baixar algum aplicativo?</summary><p>Não. O Reunião Certa roda no navegador e pode ser instalado na tela inicial do celular, como um aplicativo, com ícone próprio e abertura em tela cheia.</p></details>
+<details><summary>O disparo é automático e pode bloquear meu número?</summary><p>Não é um clique para todos. A fila é um a um, pelo seu próprio WhatsApp, com rodadas e intervalos que você controla. Você confere e confirma cada envio. É esse cuidado que protege seu número.</p></details>
 <details><summary>Serve para o meu nicho?</summary><p>São 15 especialistas com roteiros por nicho. Na criação da conta você informa o seu e a ferramenta já monta tudo com o especialista certo.</p></details>
-<details><summary>Como começo?</summary><p>Crie a conta com seu e-mail do Google (Gmail) e uma senha sua, responda 3 perguntas rápidas e faça o tour. Em poucos minutos você já está conversando com você mesmo, com a automação pronta.</p></details>
+<details><summary>Como começo?</summary><p>Crie a conta com seu email do Google (Gmail) e uma senha sua, responda 3 perguntas rápidas e faça o tour. Em poucos minutos você já está conversando com você mesmo, com a automação pronta.</p></details>
 </section>
 
 <section>
 <h2 style="text-align:center">Sua próxima reunião está <em>na sua lista de hoje.</em></h2>
 <p style="text-align:center;margin:0 auto">Crie a conta, faça o tour e mande a primeira conversa ainda hoje.</p>
 <div class="cta-row" style="max-width:560px;margin:22px auto 0">
-<button class="btn btn-green" onclick="goAuth('signup')">Começar agora — criar conta</button>
+<button class="btn btn-green" onclick="goAuth('signup')">Começar agora e criar conta</button>
 <button class="btn btn-ghost" onclick="goAuth('login')">Entrar na minha conta</button>
 </div>
 </section>
@@ -203,7 +236,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:v
 <div class="auth-card">
 <img src="icone-192.png" alt="Reunião Certa">
 <h2 id="auth-title">Criar sua conta</h2>
-<p class="muted" id="auth-sub">Use seu e-mail do Google (Gmail) e crie sua própria senha agora. Ela fica guardada neste aparelho, protegida por hash.</p>
+<p class="muted" id="auth-sub">Use seu email do Google (Gmail) e crie sua própria senha agora. Ela fica guardada neste aparelho, protegida por hash.</p>
 <div class="tabs2">
 <button id="tab-signup" class="on" onclick="authMode('signup')">Criar conta</button>
 <button id="tab-login" onclick="authMode('login')">Entrar</button>
@@ -212,7 +245,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:v
 <label for="f-nome">Seu nome</label>
 <input id="f-nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?">
 </div>
-<label for="f-email">E-mail do Google (Gmail)</label>
+<label for="f-email">Email do Google (Gmail)</label>
 <input id="f-email" type="email" autocomplete="email" placeholder="voce@gmail.com">
 <label for="f-senha">Senha</label>
 <div class="pw-wrap"><input id="f-senha" type="password" autocomplete="new-password" placeholder="Crie sua senha"><button class="eye" type="button" onclick="togglePw('f-senha',this)" aria-label="Mostrar senha">👁</button></div>
@@ -230,11 +263,11 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:v
 <!-- ============ ONBOARDING ============ -->
 <div class="view" id="view-onboard"><div class="wrap">
 <div class="auth-card">
-<span class="pill">Quase lá — 3 perguntas rápidas</span>
+<span class="pill">Quase lá: 3 perguntas rápidas</span>
 <h2>Vamos montar sua automação</h2>
 <p class="muted">Suas respostas escolhem o especialista certo e já deixam sua primeira conversa pronta.</p>
 <label for="o-whats">Seu WhatsApp (com DDD)</label>
-<input id="o-whats" type="tel" inputmode="numeric" placeholder="Ex.: 64 99999-0000">
+<input id="o-whats" type="tel" inputmode="numeric" placeholder="Ex.: 64 99999 0000">
 <label for="o-nicho">Qual é o seu nicho?</label>
 <select id="o-nicho"></select>
 <label for="o-objetivo">Seu objetivo principal</label>
@@ -290,9 +323,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:v
 </div>
 <div class="card" style="margin-top:14px">
 <h3>Adicionar leads</h3>
-<p style="margin-top:4px">Cole um lead por linha no formato <b>Nome; número; negociação</b> — ou só nome e número. Você também pode importar um arquivo CSV.</p>
+<p style="margin-top:4px">Cole um lead por linha no formato <b>Nome; número; negociação</b>, ou só nome e número. Você também pode importar um arquivo CSV.</p>
 <label for="lead-text">Colar leads</label>
-<textarea id="lead-text" rows="4" placeholder="Maria Silva; 64 99999-1111; Carta de 100 mil&#10;João Pedro; 64 98888-2222; Reativação"></textarea>
+<textarea id="lead-text" rows="4" placeholder="Maria Silva; 64 99999 1111; Carta de 100 mil&#10;João Pedro; 64 98888 2222; Reativação"></textarea>
 <button class="btn btn-gold btn-block" onclick="addLeads()" style="margin-top:12px">Adicionar à fila</button>
 <label for="lead-file">Ou importar arquivo CSV</label>
 <input id="lead-file" type="file" accept=".csv,.txt" onchange="importFile(this)">
@@ -355,7 +388,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:v
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = "2.0.0";
+const APP_VERSION = "2.1.0";
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d){ try{ const v = localStorage.getItem("rc_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
@@ -389,7 +422,7 @@ const ESPEC = [
 ["Helena","Clínicas","tratamento","adiar o cuidado com a saúde por falta de organização financeira","fazer o tratamento com tranquilidade"],
 ["Luna","Beleza","procedimento","querer se cuidar e adiar por falta de planejamento","realizar o procedimento com parcelas leves"],
 ["Marina","Infoprodutos","curso","ficar para trás por não investir na própria evolução","destravar a carreira com o curso certo"],
-["Felipe","E-commerce","estoque","perder venda por falta de estoque e capital de giro","girar o estoque e vender mais"],
+["Felipe","Comércio online","estoque","perder venda por falta de estoque e capital de giro","girar o estoque e vender mais"],
 ["André","Restaurantes","reforma e equipamentos","perder cliente por estrutura parada no tempo","modernizar o restaurante e encher a casa"],
 ["Carla","Fitness e pilates","plano de pilates","dor e sedentarismo por adiar o cuidado com o corpo","treinar com constância e viver sem dor"],
 ["Marcos","Serviços locais","equipamentos","recusar serviço por falta de ferramenta e estrutura","atender mais clientes com estrutura própria"],
@@ -400,20 +433,20 @@ function spec(){ const p = store.get("profile", {}); const i = ESPEC.findIndex(e
 function roteiro(sp, nome){
   const n = nome || "{nome}";
   return {
-  "Abertura": `Oi, ${n}! Tudo bem? Aqui é do atendimento de ${sp[2]}. Vi que você já demonstrou interesse antes e quis te chamar porque abriu uma condição boa para ${sp[4]} — com ${sp[3]}. Posso te mostrar em 2 minutos como funciona?`,
-  "Follow-up 24h": `Oi, ${n}! Passando para saber se você conseguiu pensar sobre ${sp[2]}. A condição que te comentei continua valendo hoje. Quer que eu te mande os detalhes?`,
-  "Follow-up 48h": `${n}, vou ser direto: muita gente deixa para depois e a condição muda. Se fizer sentido para você, a gente conversa 10 minutos e você decide com tudo na mão. Topa?`,
-  "Follow-up 72h": `Oi, ${n}! Vou encerrar seu atendimento por aqui para não te incomodar. Se um dia quiser retomar o plano de ${sp[4]}, é só me chamar. Sucesso para você!`,
+  "Abertura": `Oi, ${n}! Tudo bem? Aqui é do atendimento de ${sp[2]}. Vi que você já demonstrou interesse antes e quis te chamar porque abriu uma condição boa para ${sp[4]}, com ${sp[3]}. Posso te mostrar em 2 minutos como funciona?`,
+  "Retorno 24h": `Oi, ${n}! Passando para saber se você conseguiu pensar sobre ${sp[2]}. A condição que te comentei continua valendo hoje. Quer que eu te mande os detalhes?`,
+  "Retorno 48h": `${n}, vou ser direto: muita gente deixa para depois e a condição muda. Se fizer sentido para você, a gente conversa 10 minutos e você decide com tudo na mão. Topa?`,
+  "Retorno 72h": `Oi, ${n}! Vou encerrar seu atendimento por aqui para não te incomodar. Se um dia quiser retomar o plano de ${sp[4]}, é só me chamar. Sucesso para você!`,
   "Fechamento com 2 horários": `Perfeito, ${n}! Para te mostrar tudo com calma e sem compromisso, consigo te atender em dois horários: amanhã às 10h ou às 15h. Qual fica melhor para você?`,
   "Confirmação": `Fechado, ${n}! Nossa reunião está marcada. Te mando um lembrete antes do horário. Se precisar remarcar, é só me avisar por aqui.`,
   "Lembrete": `Oi, ${n}! Só confirmando nossa reunião de hoje. Estou preparando tudo para te mostrar. Até já!`,
   "Objeção: está caro": `Entendo, ${n}. É justamente por isso que a conversa vale a pena: a ideia é encaixar em ${sp[3]}, sem apertar seu mês. Na reunião eu te mostro os números com calma e você decide.`,
-  "Objeção: não tenho dinheiro agora": `Sem problema, ${n}. Planejar não é pagar tudo agora — é começar do tamanho que cabe hoje. Na reunião eu te mostro por onde começar sem comprometer seu orçamento.`,
-  "Objeção: vou pensar": `Claro, ${n}, pensar é importante. Só me diz: o que exatamente você quer avaliar — o valor, o prazo ou como funciona? Assim eu te mando a informação certa e você decide tranquilo.`,
+  "Objeção: não tenho dinheiro agora": `Sem problema, ${n}. Planejar não é pagar tudo agora. É começar do tamanho que cabe hoje. Na reunião eu te mostro por onde começar sem comprometer seu orçamento.`,
+  "Objeção: vou pensar": `Claro, ${n}, pensar é importante. Só me diz: o que exatamente você quer avaliar: o valor, o prazo ou como funciona? Assim eu te mando a informação certa e você decide tranquilo.`,
   "Objeção: não confio": `Justo, ${n}. Por isso eu proponho uma conversa curta, com tudo explicado e por escrito, sem compromisso. Você avalia com calma e só avança se fizer sentido.`,
   "Objeção: agora não é o momento": `Entendo. Só considera uma coisa: condição boa não espera o momento perfeito. A gente pode deixar tudo desenhado agora para você aproveitar quando decidir. Quer que eu te mostre?`,
-  "Objeção: já tenho / já faço": `Ótimo, ${n}! Quem já começou está na frente. Na conversa eu te mostro como potencializar o que você já tem — muita gente se surpreende com a diferença.`,
-  "Objeção: manda por aqui mesmo": `Mando sim, ${n}! Te passo o resumo agora. Só que os detalhes que mudam o resultado eu explico melhor na conversa de 10 minutos — por isso te ofereço os dois horários. Qual prefere?`,
+  "Objeção: já tenho / já faço": `Ótimo, ${n}! Quem já começou está na frente. Na conversa eu te mostro como potencializar o que você já tem, e muita gente se surpreende com a diferença.`,
+  "Objeção: manda por aqui mesmo": `Mando sim, ${n}! Te passo o resumo agora. Só que os detalhes que mudam o resultado eu explico melhor na conversa de 10 minutos, por isso te ofereço os dois horários. Qual prefere?`,
   "Objeção: não tenho tempo": `Te entendo, ${n}, tempo é o bem mais curto. Por isso a conversa é de 10 minutos, no horário que você escolher, e já resolve tudo. Amanhã às 10h ou às 15h?`
   };
 }
@@ -432,9 +465,9 @@ function authMode(mode){
   $("tab-login").classList.toggle("on", mode==="login");
   $("f-nome-wrap").style.display = mode==="signup" ? "" : "none";
   $("f-conf-wrap").style.display = mode==="signup" ? "" : "none";
-  $("auth-title").textContent = mode==="signup" ? "Criar sua conta" : "Bem-vindo de volta";
+  $("auth-title").textContent = mode==="signup" ? "Criar sua conta" : "Que bom te ver de novo";
   $("auth-sub").textContent = mode==="signup"
-    ? "Use seu e-mail do Google (Gmail) e crie sua própria senha agora. Ela fica guardada neste aparelho, protegida por hash."
+    ? "Use seu email do Google (Gmail) e crie sua própria senha agora. Ela fica guardada neste aparelho, protegida por hash."
     : "Entre com seu Gmail e a senha que você criou neste aparelho.";
   $("auth-go").textContent = mode==="signup" ? "Criar conta e continuar" : "Entrar no aplicativo";
   $("auth-err").textContent = "";
@@ -443,7 +476,7 @@ async function doAuth(){
   const email = $("f-email").value.trim().toLowerCase();
   const senha = $("f-senha").value;
   const err = $("auth-err");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = "Digite um e-mail válido (seu Gmail)."; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = "Digite um email válido, o seu Gmail."; return; }
   if (senha.length < 6){ err.textContent = "A senha precisa de pelo menos 6 caracteres."; return; }
   const hash = await sha256(email + "::" + senha);
   const acc = store.get("account", null);
@@ -455,7 +488,7 @@ async function doAuth(){
     store.set("session", { email, ts: Date.now() });
     showView("onboard");
   } else {
-    if (!acc || acc.email !== email || acc.hash !== hash){ err.textContent = "E-mail ou senha não conferem neste aparelho. Confira os dados ou crie a conta."; return; }
+    if (!acc || acc.email !== email || acc.hash !== hash){ err.textContent = "Email ou senha não conferem neste aparelho. Confira os dados ou crie a conta."; return; }
     store.set("session", { email, ts: Date.now() });
     const p = store.get("profile", null);
     if (!p || !p.nicho){ showView("onboard"); } else if (!p.tourDone){ startTour(false); } else { openApp(); }
@@ -465,7 +498,7 @@ function logout(){ localStorage.removeItem("rc_session"); showView("landing"); t
 
 /* ---------- Onboarding ---------- */
 function fillNiches(sel){
-  sel.innerHTML = ESPEC.map(e=>`<option value="${e[1]}">${e[0]} — ${e[1]}</option>`).join("");
+  sel.innerHTML = ESPEC.map(e=>`<option value="${e[1]}">${e[0]} · ${e[1]}</option>`).join("");
 }
 function doOnboard(){
   const whats = $("o-whats").value.replace(/\D/g,"");
@@ -488,14 +521,14 @@ function redoOnboard(){
 
 /* ---------- Tour ---------- */
 const TOUR = [
-["Bem-vindo ao Reunião Certa", "Em 10 passos rápidos você conhece a ferramenta inteira — e já sai daqui conversando, com a automação do seu nicho pronta."],
-["Disparo", "É aqui que sua lista vira conversa. Cole ou importe os leads e a fila monta sozinha, um a um, no seu ritmo — sem clique para todos e sem risco para o seu número."],
+["Que bom ter você no Reunião Certa", "Em 10 passos rápidos você conhece a ferramenta inteira e já sai daqui conversando, com a automação do seu nicho pronta."],
+["Disparo", "É aqui que sua lista vira conversa. Cole ou importe os leads e a fila monta sozinha, um a um, no seu ritmo, sem clique para todos e sem risco para o seu número."],
 ["Contatos na fila", "Cada lead guarda nome, número e negociação. Você abre a conversa dele no seu WhatsApp já com a mensagem personalizada pronta."],
-["Conversas", "O roteiro completo do seu especialista mora aqui: abertura, follow-ups de 24h, 48h e 72h e respostas para as 8 objeções mais comuns — tudo para copiar e enviar."],
+["Conversas", "O roteiro completo do seu especialista mora aqui: abertura, retornos programados de 24h, 48h e 72h e respostas para as 8 objeções mais comuns, tudo pronto para copiar e enviar."],
 ["Reuniões", "Quem diz sim vira reunião marcada nesta aba, com a mensagem de confirmação pronta. Nada de lead quente perdido no meio da conversa."],
 ["Testar", "Antes de falar com qualquer lead, você testa tudo no seu próprio número e treina com um lead simulado. Zero risco, total confiança."],
 ["Seu especialista", "Suas respostas escolheram o especialista do seu nicho. Ele escreve a abertura, conduz as objeções e fecha sempre com dois horários."],
-["Especialistas", "São 15 especialistas, um por nicho — todos com o mesmo método: abertura certa, follow-up no tempo certo e fechamento com dois horários."],
+["Especialistas", "São 15 especialistas, um por nicho, todos com o mesmo método: abertura certa, retorno no tempo certo e fechamento com dois horários."],
 ["Disparo protegido", "Rodadas curtas, pausas entre envios e confirmação um a um. É esse cuidado que mantém seu número saudável enquanto você conversa."],
 ["Agora converse com você mesmo", "Chegou a hora: abra a conversa no seu próprio WhatsApp e receba a abertura do seu especialista, igualzinho ao que seu lead vai receber."]
 ];
@@ -508,7 +541,7 @@ function renderTour(){
   const sp = spec();
   $("tour-step").textContent = `PASSO ${tourIdx+1} DE ${TOUR.length}`;
   let title = TOUR[tourIdx][0], text = TOUR[tourIdx][1];
-  if (tourIdx === 0 && p.nome) title = `Bem-vindo ao Reunião Certa, ${p.nome.split(" ")[0]}`;
+  if (tourIdx === 0 && p.nome) title = `Que bom ter você aqui, ${p.nome.split(" ")[0]}`;
   if (tourIdx === 6) text = `Suas respostas escolheram ${sp[0]}, especialista em ${sp[1]}. Ele escreve a abertura, conduz as objeções e fecha sempre com dois horários.`;
   if (tourIdx === 9) text = `Chegou a hora: abra a conversa no seu próprio WhatsApp e receba a abertura de ${sp[0]}, igualzinho ao que seu lead vai receber. Ao concluir, sua automação fica salva e ativa.`;
   $("tour-title").textContent = title; $("tour-text").textContent = text;
@@ -635,7 +668,7 @@ function renderMeetings(){
 function renderAccount(){
   const a = store.get("account", {}); const p = store.get("profile", {});
   $("account-info").innerHTML =
-    `<b>Nome:</b> ${a.nome||"-"}<br><b>E-mail:</b> ${a.email||"-"}<br><b>WhatsApp:</b> ${p.whats||"-"}<br>`+
+    `<b>Nome:</b> ${a.nome||"-"}<br><b>Email:</b> ${a.email||"-"}<br><b>WhatsApp:</b> ${p.whats||"-"}<br>`+
     `<b>Nicho:</b> ${p.nicho||"-"}<br><b>Objetivo:</b> ${p.objetivo||"-"}<br><b>Volume mensal:</b> ${p.volume||"-"}<br>`+
     `<b>Tour guiado:</b> ${p.tourDone ? "concluído" : "pendente"}`;
 }
