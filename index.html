@@ -200,6 +200,15 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 #view-landing .sec-light .steps .card:nth-child(5){border-top:4px solid #12b981}
 #view-landing .sec-light .steps .card:nth-child(6){border-top:4px solid #4a90d9}
 #view-landing .band{background:linear-gradient(90deg,rgba(18,185,129,.18),rgba(201,168,106,.16),rgba(18,185,129,.18))}
+.gh-chat{background:#0b141a;border:1px solid var(--line);border-radius:16px;padding:14px;min-height:300px;max-height:480px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:84%;padding:9px 12px;border-radius:12px;font-size:14px;line-height:1.45;white-space:pre-wrap;color:#e9edef}
+.bub small{display:block;font-size:11px;font-weight:800;margin-bottom:3px}
+.bub.esp{align-self:flex-end;background:#005c4b;border-bottom-right-radius:4px}
+.bub.esp small{color:#ffd97a}
+.bub.lead{align-self:flex-start;background:#1f2c34;border-bottom-left-radius:4px}
+.bub.lead small{color:#7ea6d8}
+.bub.typing{opacity:.75;font-style:italic}
+.gh-div{align-self:center;background:#182229;color:#aebac1;font-size:11.5px;padding:5px 12px;border-radius:999px;text-align:center}
 @media(max-width:760px){#view-landing .hero{padding:28px 18px 24px}#view-landing section{padding:26px 16px}}
 </style>
 </head>
@@ -438,6 +447,23 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 <button class="btn btn-green btn-block" onclick="testSelf()" style="margin-top:12px">Abrir conversa no meu WhatsApp</button>
 </div>
 <div class="card" style="margin-top:14px">
+<h3>Conversa fantasma automática</h3>
+<p style="margin-top:4px">Veja a automação trabalhando de ponta a ponta: o especialista conversa com um lead fantasma, responde às reações dele, faz os retornos no tempo certo e fecha a reunião. Tudo com o roteiro real do seu especialista.</p>
+<label for="gh-scene">Cenário do lead fantasma</label>
+<select id="gh-scene">
+<option value="frio">Lead frio: some e só responde depois dos retornos</option>
+<option value="caro">Lead que acha caro</option>
+<option value="pensar">Lead do famoso vou pensar</option>
+<option value="quente">Lead quente: quer fechar rápido</option>
+</select>
+<div class="row" style="margin-top:12px">
+<button class="btn btn-green" onclick="ghStart()">Iniciar conversa fantasma</button>
+<button class="btn btn-ghost" onclick="ghReset()">Reiniciar</button>
+</div>
+<div class="gh-chat" id="gh-chat" style="margin-top:14px"><div class="gh-div">Escolha o cenário e toque em iniciar</div></div>
+<p style="margin-top:10px">Gostou do ritmo? Toque em <b>Converse com você mesmo</b>, no topo desta aba, e receba a abertura de verdade no seu WhatsApp.</p>
+</div>
+<div class="card" style="margin-top:14px">
 <h3>Treino com lead simulado</h3>
 <p style="margin-top:4px">Toque numa reação do lead e veja a resposta pronta do seu especialista.</p>
 <div id="train-btns" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"></div>
@@ -486,7 +512,7 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = "2.4.0";
+const APP_VERSION = "2.5.0";
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d){ try{ const v = localStorage.getItem("rc_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
@@ -775,6 +801,61 @@ const TRAIN = [
 ];
 function renderTrain(){
   $("train-btns").innerHTML = TRAIN.map((t,i)=>`<button class="btn btn-ghost btn-sm" onclick="trainAnswer(${i})">${t[0]}</button>`).join("");
+}
+/* Conversa fantasma automática */
+let ghTimers = [];
+function ghReset(){ ghTimers.forEach(clearTimeout); ghTimers = []; $("gh-chat").innerHTML = '<div class="gh-div">Escolha o cenário e toque em iniciar</div>'; }
+function ghSequences(r){
+  return {
+    frio: [
+      ["esp","Abertura"],["div","O lead visualizou e não respondeu"],["div","24 horas depois, a automação volta sozinha"],
+      ["esp","Retorno 24h"],["div","48 horas depois, novo retorno automático"],["esp","Retorno 48h"],
+      ["lead",null,"Oi! Desculpa a demora, estava na correria. Me conta melhor como funciona?"],
+      ["esp","Fechamento com 2 horários"],["lead",null,"Pode ser amanhã no primeiro horário"],
+      ["esp","Confirmação"],["div","Reunião marcada. É assim que a automação trabalha por você"]
+    ],
+    caro: [
+      ["esp","Abertura"],["lead",null,"Interessante, mas achei caro"],["esp","Objeção: está caro"],
+      ["lead",null,"Faz sentido vendo por esse lado. E como a gente avança?"],["esp","Fechamento com 2 horários"],
+      ["lead",null,"Fechado, escolho o segundo horário"],["esp","Confirmação"],
+      ["div","Reunião marcada. É assim que a automação trabalha por você"]
+    ],
+    pensar: [
+      ["esp","Abertura"],["lead",null,"Beleza, vou pensar e te falo"],["esp","Objeção: vou pensar"],
+      ["div","24 horas depois, a automação volta sozinha"],["esp","Retorno 24h"],
+      ["lead",null,"Pensei aqui e quero entender os detalhes"],["esp","Fechamento com 2 horários"],
+      ["lead",null,"Pode marcar"],["esp","Confirmação"],
+      ["div","Reunião marcada. É assim que a automação trabalha por você"]
+    ],
+    quente: [
+      ["esp","Abertura"],["lead",null,"Era isso que eu procurava. Quero fechar!"],["esp","Fechamento com 2 horários"],
+      ["lead",null,"Primeiro horário"],["esp","Confirmação"],["div","No dia da reunião, o lembrete sai sozinho"],
+      ["esp","Lembrete"],["div","Reunião confirmada e lembrada. É assim que a automação trabalha por você"]
+    ]
+  };
+}
+function ghStart(){
+  ghTimers.forEach(clearTimeout); ghTimers = [];
+  const sp = spec(); const r = roteiro(sp, "Marcos");
+  const scene = $("gh-scene").value; const seq = ghSequences(r)[scene] || [];
+  const chat = $("gh-chat"); chat.innerHTML = "";
+  const div0 = document.createElement("div"); div0.className = "gh-div";
+  div0.textContent = `Conversa fantasma com o especialista ${sp[0]} · ${sp[1]}`; chat.appendChild(div0);
+  let delay = 500;
+  seq.forEach(step=>{
+    const who = step[0];
+    if (who === "div"){
+      ghTimers.push(setTimeout(()=>{ const d = document.createElement("div"); d.className = "gh-div"; d.textContent = step[1]; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; }, delay));
+      delay += 1100; return;
+    }
+    const text = who === "esp" ? (r[step[1]] || "") : step[2];
+    const name = who === "esp" ? `${sp[0]} · automação` : "Lead fantasma";
+    ghTimers.push(setTimeout(()=>{
+      const tp = document.createElement("div"); tp.className = "bub " + who + " typing"; tp.textContent = "digitando..."; chat.appendChild(tp); chat.scrollTop = chat.scrollHeight;
+      ghTimers.push(setTimeout(()=>{ tp.remove(); const b = document.createElement("div"); b.className = "bub " + who; const sm = document.createElement("small"); sm.textContent = name; b.appendChild(sm); b.appendChild(document.createTextNode(text)); chat.appendChild(b); chat.scrollTop = chat.scrollHeight; }, 750));
+    }, delay));
+    delay += 2300;
+  });
 }
 function trainAnswer(i){
   const sp = spec(); const r = roteiro(sp, "lead");
