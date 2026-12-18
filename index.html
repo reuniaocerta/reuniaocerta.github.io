@@ -153,6 +153,55 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
   input,select,textarea{font-size:16px}
 }
 </style>
+<style>
+/* Paleta viva da página de vendas: blocos claros, escuros e coloridos alternados */
+#view-landing .hero{background:linear-gradient(165deg,#ffffff,#edf5ff);color:#0a2545;border-radius:26px;padding:36px 26px 30px;margin-top:22px;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+#view-landing .hero h1{color:#0a2545}
+#view-landing .hero h1 em{color:#0e9f6e}
+#view-landing .hero .sub{color:#47617f}
+#view-landing .hero .sub b{color:#0a2545}
+#view-landing .hero .pill{background:#e7f8ef;border-color:#b7e6cd;color:#0a7a5c}
+#view-landing .hero .micro{color:#5b7a99}
+#view-landing .hero .btn-ghost{color:#0a2545;border-color:#c3d6ec}
+#view-landing section{border-radius:26px;padding:32px 24px;margin-top:24px}
+#view-landing section h2::after{background:linear-gradient(90deg,var(--gold),transparent)}
+#view-landing .sec-light{background:#f2f7fd;color:#0a2545}
+#view-landing .sec-light h2{color:#0a2545}
+#view-landing .sec-light h2+p{color:#47617f}
+#view-landing .sec-light .card{background:#ffffff;border-color:#d7e4f2;color:#0a2545;box-shadow:0 10px 26px rgba(10,37,69,.07)}
+#view-landing .sec-light .card h3{color:#0a2545}
+#view-landing .sec-light .card p{color:#47617f}
+#view-landing .sec-light .card .n{color:#0a7a5c}
+#view-landing .sec-light details{background:#ffffff;border-color:#d7e4f2;color:#0a2545}
+#view-landing .sec-light details p{color:#47617f}
+#view-landing .sec-mint{background:linear-gradient(165deg,#e6f8ef,#f3fbf6);color:#0a2545}
+#view-landing .sec-mint h2{color:#0a2545}
+#view-landing .sec-mint h2+p{color:#47617f}
+#view-landing .sec-mint .card{background:#ffffff;border-color:#cdeeda;color:#0a2545;box-shadow:0 10px 26px rgba(10,80,50,.08)}
+#view-landing .sec-mint .card h3{color:#0a2545}
+#view-landing .sec-mint .card p{color:#47617f}
+#view-landing .sec-dark{background:linear-gradient(165deg,#0e3159,#061a33);border:1px solid var(--line)}
+#view-landing .sec-white{background:#ffffff;color:#0a2545}
+#view-landing .sec-white h2{color:#0a2545}
+#view-landing .sec-white h2+p{color:#47617f}
+#view-landing .sec-white .chip{background:#f2f7fd;border-color:#d7e4f2;color:#0a2545}
+#view-landing .sec-white .chip span{color:#47617f}
+#view-landing .sec-final{background:linear-gradient(135deg,#14c38e,#0a7a5c);color:#ffffff;text-align:center}
+#view-landing .sec-final h2{color:#ffffff}
+#view-landing .sec-final h2 em{color:#ffe9b0}
+#view-landing .sec-final h2::after{display:none}
+#view-landing .sec-final p{color:#eafff5}
+#view-landing .sec-final .btn-green{background:#0a2545;color:#ffffff}
+#view-landing .sec-final .btn-ghost{border-color:rgba(255,255,255,.65);color:#ffffff}
+#view-landing .sec-light .steps .card:nth-child(1){border-top:4px solid #12b981}
+#view-landing .sec-light .steps .card:nth-child(2){border-top:4px solid #c9a86a}
+#view-landing .sec-light .steps .card:nth-child(3){border-top:4px solid #4a90d9}
+#view-landing .sec-light .steps .card:nth-child(4){border-top:4px solid #c9a86a}
+#view-landing .sec-light .steps .card:nth-child(5){border-top:4px solid #12b981}
+#view-landing .sec-light .steps .card:nth-child(6){border-top:4px solid #4a90d9}
+#view-landing .band{background:linear-gradient(90deg,rgba(18,185,129,.18),rgba(201,168,106,.16),rgba(18,185,129,.18))}
+@media(max-width:760px){#view-landing .hero{padding:28px 18px 24px}#view-landing section{padding:26px 16px}}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
@@ -185,7 +234,7 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 
 <div class="band">Lead parado não compra. <em>Lead bem conversado marca reunião.</em></div>
 
-<section>
+<section class="sec-light">
 <h2>Benefícios de quem <em>conversa com método</em></h2>
 <p>Nada aqui é promessa vazia. É o que muda na sua rotina de vendas quando cada conversa passa a ter roteiro, tempo certo e fechamento.</p>
 <div class="steps">
@@ -198,7 +247,7 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 </div>
 </section>
 
-<section>
+<section class="sec-mint">
 <h2>Resultados que <em>nascem dessa estrutura</em></h2>
 <p>São exemplos ilustrativos de uso, montados a partir do fluxo real da ferramenta, para você enxergar o antes e o depois. Os depoimentos reais dos primeiros usuários entram aqui com nome e foto assim que chegarem.</p>
 <div class="steps">
@@ -208,7 +257,7 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 </div>
 </section>
 
-<section>
+<section class="sec-dark">
 <h2>Tudo o que você recebe <em>ao criar sua conta</em></h2>
 <ul class="check">
 <li><b>✓ 15 especialistas, um por nicho:</b> consórcio, veículos, imóveis, caminhões, motos, agro, clínicas, beleza, infoprodutos, comércio online, restaurantes, fitness, serviços locais, imobiliárias e energia solar.</li>
@@ -220,7 +269,7 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 </ul>
 </section>
 
-<section>
+<section class="sec-light">
 <h2>Como usar, <em>em 3 passos simples</em></h2>
 <p>Criou a conta, usou. É assim, sem configuração complicada e sem precisar entender de tecnologia.</p>
 <div class="steps">
@@ -230,13 +279,13 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 </div>
 </section>
 
-<section>
+<section class="sec-white">
 <h2>Um especialista para cada nicho</h2>
 <p>Cada um com abertura, retornos programados, 8 respostas de objeção e roteiro de reunião.</p>
 <div class="grid" id="especialistas"></div>
 </section>
 
-<section class="faq">
+<section class="faq sec-light">
 <h2>Perguntas rápidas</h2>
 <details><summary>Preciso baixar algum aplicativo?</summary><p>Não. O Reunião Certa roda no navegador e pode ser instalado na tela inicial do celular, como um aplicativo, com ícone próprio e abertura em tela cheia.</p></details>
 <details><summary>O disparo é automático e pode bloquear meu número?</summary><p>Não é um clique para todos. A fila é um a um, pelo seu próprio WhatsApp, com rodadas e intervalos que você controla. Você confere e confirma cada envio. É esse cuidado que protege seu número.</p></details>
@@ -244,7 +293,7 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 <details><summary>Como começo?</summary><p>Crie a conta com seu email do Google (Gmail) e uma senha sua, responda 3 perguntas rápidas e faça o tour. Em poucos minutos você já está conversando com você mesmo, com a automação pronta.</p></details>
 </section>
 
-<section>
+<section class="sec-final">
 <h2 style="text-align:center">Sua próxima reunião está <em>na sua lista de hoje.</em></h2>
 <p style="text-align:center;margin:0 auto">Enquanto você pensa, seus contatos continuam parados. Crie a conta agora, faça o tour e mande a primeira conversa ainda hoje.</p>
 <div class="cta-row" style="max-width:560px;margin:22px auto 0">
@@ -418,7 +467,7 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = "2.2.0";
+const APP_VERSION = "2.3.0";
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d){ try{ const v = localStorage.getItem("rc_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
