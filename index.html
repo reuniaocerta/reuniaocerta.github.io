@@ -209,6 +209,15 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 .bub.lead small{color:#7ea6d8}
 .bub.typing{opacity:.75;font-style:italic}
 .gh-div{align-self:center;background:#182229;color:#aebac1;font-size:11.5px;padding:5px 12px;border-radius:999px;text-align:center}
+.tabbar{overflow-x:auto;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar button{white-space:nowrap}
+.switch{position:relative;display:inline-block;width:50px;height:28px;flex:none;margin-top:2px}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:rgba(255,255,255,.14);border-radius:99px;cursor:pointer;transition:.2s}
+.switch span:before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+.switch input:checked + span{background:var(--green)}
+.switch input:checked + span:before{transform:translateX(22px)}
 @media(max-width:760px){#view-landing .hero{padding:28px 18px 24px}#view-landing section{padding:26px 16px}}
 </style>
 </head>
@@ -396,18 +405,66 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 <div><h2 id="app-hello">Olá!</h2><p id="app-sub"></p></div>
 </div>
 <div class="tabbar" id="tabbar">
-<button data-pane="disparo" class="on" onclick="openPane('disparo',this)">Disparo</button>
+<button data-pane="inicio" class="on" onclick="openPane('inicio',this)">Início</button>
+<button data-pane="disparo" onclick="openPane('disparo',this)">Campanhas</button>
 <button data-pane="conversas" onclick="openPane('conversas',this)">Conversas</button>
 <button data-pane="testar" onclick="openPane('testar',this)">Testar</button>
 <button data-pane="reunioes" onclick="openPane('reunioes',this)">Reuniões</button>
 <button data-pane="mais" onclick="openPane('mais',this)">Mais</button>
 </div>
 
-<div class="pane on" id="pane-disparo">
+<div class="pane on" id="pane-inicio">
+<div class="card" id="wa-banner">
+<h3>Seu WhatsApp Business</h3>
+<p style="margin-top:4px" id="wa-banner-text">Conecte seu número para a automação usar ele como matriz: a IA conversa com seus contatos, reprospecta sua lista e faz os retornos sozinha.</p>
+<button class="btn btn-green btn-block" id="wa-banner-btn" onclick="openPane('conectar',this)" style="margin-top:12px">Conectar meu WhatsApp Business</button>
+</div>
+<div class="kpis" style="margin-top:14px">
+<div class="kpi"><b id="d-total">0</b><span>contatos na base</span></div>
+<div class="kpi"><b id="d-sent">0</b><span>enviados hoje</span></div>
+<div class="kpi"><b id="d-meet">0</b><span>reuniões salvas</span></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>Funil da sua base</h3>
+<div id="d-funil" style="margin-top:10px"></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>Automações</h3>
+<p style="margin-top:4px">As mesmas automações das grandes plataformas de disparo, feitas para rodar só no celular.</p>
+<div id="d-autos" style="margin-top:10px"></div>
+</div>
+</div>
+
+<div class="pane" id="pane-disparo">
 <div class="kpis">
 <div class="kpi"><b id="k-total">0</b><span>leads na fila</span></div>
 <div class="kpi"><b id="k-sent">0</b><span>enviados hoje</span></div>
 <div class="kpi"><b id="k-left">0</b><span>faltando</span></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>Nova campanha</h3>
+<p style="margin-top:4px">Escolha a mensagem e o público. A campanha monta a fila abaixo com os contatos certos, pronta para disparar.</p>
+<label for="cp-nome">Nome da campanha</label>
+<input id="cp-nome" type="text" placeholder="Ex.: Reativação da base de dezembro">
+<label for="cp-msg">Mensagem da campanha</label>
+<select id="cp-msg">
+<option value="Abertura">Abertura do especialista</option>
+<option value="Retorno 24h">Retorno de 24h</option>
+<option value="Retorno 48h">Retorno de 48h</option>
+<option value="Retorno 72h">Retorno de 72h</option>
+<option value="Fechamento com 2 horários">Fechamento com 2 horários</option>
+</select>
+<label for="cp-publico">Público da campanha</label>
+<select id="cp-publico">
+<option value="todos">Toda a base</option>
+<option value="novo">Só contatos novos</option>
+<option value="s24">Quem está no retorno de 24h</option>
+<option value="s48">Quem está no retorno de 48h</option>
+<option value="s72">Quem está no retorno de 72h</option>
+<option value="fechar">Quem está pronto para fechar</option>
+</select>
+<button class="btn btn-green btn-block" onclick="createCampaign()" style="margin-top:12px">Criar campanha e montar a fila</button>
+<div id="cp-list" style="margin-top:10px"></div>
 </div>
 <div class="card" style="margin-top:14px">
 <h3>Adicionar leads</h3>
@@ -507,12 +564,31 @@ section h2::after{content:"";position:absolute;left:0;bottom:0;width:56px;height
 </div>
 </div>
 
+<div class="pane" id="pane-conectar">
+<div class="card">
+<h3>Conectar WhatsApp Business</h3>
+<p style="margin-top:4px">É aqui que seu número vira a matriz da automação. São 3 passos, todos pelo celular.</p>
+<p style="margin-top:10px"><b>Passo 1.</b> Autorize na Meta. Você entra com seu Facebook no ambiente oficial da Meta e autoriza o Reunião Certa a usar seu número de WhatsApp Business.</p>
+<button class="btn btn-gold btn-block" onclick="waStep1()" style="margin-top:10px">Autorizar na Meta com meu Facebook</button>
+<p style="margin-top:12px"><b>Passo 2.</b> Confirme os dados do seu número comercial.</p>
+<label for="wa-num">Número do WhatsApp Business, com DDD</label>
+<input id="wa-num" type="tel" inputmode="numeric" placeholder="Ex.: 64 99999 9999">
+<label for="wa-emp">Nome da sua empresa</label>
+<input id="wa-emp" type="text" placeholder="Ex.: Minha empresa">
+<p style="margin-top:12px"><b>Passo 3.</b> Gere seu código de ativação e envie ao Zé no Muse. Ele conclui a ligação do seu número com o servidor da automação usando esse código, junto com os códigos oficiais que a Meta libera no passo 1.</p>
+<button class="btn btn-green btn-block" onclick="waGenerate()" style="margin-top:10px">Gerar meu código de ativação</button>
+<div id="wa-out" style="margin-top:12px"></div>
+<p style="margin-top:10px">Transparência total: sem a autorização oficial da Meta no passo 1, nenhuma ferramenta consegue ler ou responder no seu WhatsApp. É a regra que protege o seu número, e é o mesmo caminho usado pelas maiores plataformas do mercado.</p>
+<button class="btn btn-ghost btn-block" onclick="openPane('inicio',this)" style="margin-top:10px">Voltar ao início</button>
+</div>
+</div>
+
 </div></div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = "2.5.0";
+const APP_VERSION = "3.0.0";
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d){ try{ const v = localStorage.getItem("rc_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
@@ -684,7 +760,7 @@ function openApp(pane){
   $("app-hello").textContent = `Olá, ${(p.nome||"").split(" ")[0] || "tudo bem"}`;
   $("app-sub").textContent = `Especialista ativo: ${sp[0]} · ${sp[1]}`;
   fillNiches($("c-spec")); $("c-spec").value = p.nicho || ESPEC[0][1];
-  renderScripts(); renderLeads(); renderMeetings(); renderTrain(); renderAccount();
+  renderScripts(); renderLeads(); renderMeetings(); renderTrain(); renderAccount(); renderInicio(); renderWa();
   showView("app");
   if (pane) openPane(pane, document.querySelector(`#tabbar button[data-pane="${pane}"]`));
 }
@@ -692,6 +768,8 @@ function openPane(name, btn){
   document.querySelectorAll(".pane").forEach(x=>x.classList.remove("on"));
   $("pane-"+name).classList.add("on");
   document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("on", b.dataset.pane===name));
+  if (name === "inicio") renderInicio();
+  if (name === "conectar") renderWa();
   window.scrollTo(0,0);
 }
 function copyText(txt, btn){
@@ -787,6 +865,64 @@ function analyzeChat(){
 }
 function markSent(idx){ const cur = leads(); if (cur[idx]){ cur[idx].done = true; store.set("leads", cur); bumpSent(); setTimeout(renderLeads, 600); } }
 function clearLeads(){ store.set("leads", []); renderLeads(); }
+
+/* Início, campanhas e conexão WhatsApp */
+const AUTOS = [
+["retorno","Retornos automáticos de 24h, 48h e 72h","Quem não responde recebe o retorno certo na hora certa, sem você precisar lembrar de ninguém."],
+["objecoes","Respostas de objeção do especialista","Preço, vou pensar, sem tempo e sem dinheiro: cada objeção com a fala certa, pronta para enviar."],
+["fechamento","Fechamento com 2 horários","Toda conversa quente termina pedindo a reunião com dois horários para o lead escolher."],
+["confirmacao","Confirmação e lembrete de reunião","Quem marca recebe a confirmação na hora e o lembrete no dia da reunião."]];
+function autos(){ return Object.assign({retorno:true, objecoes:true, fechamento:true, confirmacao:true}, store.get("autos", {})); }
+function toggleAuto(k, v){ const a = autos(); a[k] = v; store.set("autos", a); toast(v ? "Automação ativada." : "Automação pausada."); }
+function renderInicio(){
+  const cur = leads(); const ms = store.get("meetings", []);
+  $("d-total").textContent = cur.length; $("d-sent").textContent = sentToday(); $("d-meet").textContent = ms.length;
+  const counts = { novo:0, s24:0, s48:0, s72:0, fechar:0, done:0 };
+  cur.forEach(l=>{ if (l.done) counts.done++; else counts[STAGES[l.stage] ? l.stage : "novo"]++; });
+  const rows = [["Novos para abordar", counts.novo], ["Retorno de 24h", counts.s24], ["Retorno de 48h", counts.s48], ["Retorno de 72h", counts.s72], ["Prontos para fechar", counts.fechar], ["Já abordados", counts.done]];
+  const max = Math.max(1, cur.length);
+  $("d-funil").innerHTML = rows.map(([label, v])=>`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:13.5px"><span>${label}</span><b>${v}</b></div><div style="height:8px;background:rgba(255,255,255,.08);border-radius:99px;margin-top:4px"><div style="height:100%;width:${Math.round(v/max*100)}%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:99px"></div></div></div>`).join("") || "";
+  const a = autos();
+  $("d-autos").innerHTML = AUTOS.map(([k, t, d])=>`<div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><b style="font-size:15px">${t}</b><p style="font-size:13.5px">${d}</p></div><label class="switch"><input type="checkbox" ${a[k] ? "checked" : ""} onchange="toggleAuto('${k}', this.checked)"><span></span></label></div>`).join("");
+  const wa = store.get("wa", null);
+  if (wa && wa.code){
+    $("wa-banner-text").innerHTML = `Número <b>+${wa.num}</b> registrado para <b>${(wa.emp||"sua empresa").replace(/</g,"&lt;")}</b>. Código <b>${wa.code}</b> gerado. Status: aguardando a ativação do servidor com a autorização da Meta.`;
+    $("wa-banner-btn").textContent = "Ver minha conexão";
+  }
+  renderCampaigns();
+}
+const MSG_STAGE = { "Abertura":"novo", "Retorno 24h":"s24", "Retorno 48h":"s48", "Retorno 72h":"s72", "Fechamento com 2 horários":"fechar" };
+function createCampaign(){
+  const nome = $("cp-nome").value.trim() || "Campanha sem nome";
+  const msg = $("cp-msg").value; const pub = $("cp-publico").value;
+  const cur = leads();
+  const alvo = cur.filter(l=> pub === "todos" || (STAGES[l.stage] ? l.stage : "novo") === pub);
+  alvo.forEach(l=>{ l.stage = MSG_STAGE[msg] || "novo"; l.done = false; });
+  store.set("leads", cur);
+  const camps = store.get("campaigns", []); camps.unshift({ nome, msg, pub, total: alvo.length, ts: Date.now() });
+  store.set("campaigns", camps.slice(0, 20));
+  renderLeads(); renderCampaigns();
+  toast(alvo.length ? `Campanha criada: ${alvo.length} contato(s) na fila com a mensagem certa.` : "Campanha salva. Adicione leads para montar a fila.");
+}
+function renderCampaigns(){
+  const el = $("cp-list"); if (!el) return;
+  const camps = store.get("campaigns", []);
+  el.innerHTML = camps.map(c=>`<div class="script"><h4>${c.nome.replace(/</g,"&lt;")}</h4><p>${c.msg} · ${c.total} contato(s) · ${new Date(c.ts).toLocaleDateString("pt-BR")}</p></div>`).join("");
+}
+function waStep1(){ toast("Na tela da Meta, entre com seu Facebook e autorize o número comercial. Depois volte aqui e faça o passo 2."); window.open("https://business.facebook.com", "_blank"); }
+function waGenerate(){
+  const num = digits($("wa-num").value); const emp = $("wa-emp").value.trim();
+  if (num.length < 12){ toast("Digite o número do WhatsApp Business com DDD."); return; }
+  const code = "RC-" + Math.floor(1000 + Math.random()*9000) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+  store.set("wa", { num, emp, code, ts: Date.now() });
+  renderWa(); renderInicio();
+  toast("Código gerado. Envie ele ao Zé no Muse para concluir a ativação.");
+}
+function renderWa(){
+  const wa = store.get("wa", null); if (!wa) return;
+  $("wa-num").value = wa.num || ""; $("wa-emp").value = wa.emp || "";
+  $("wa-out").innerHTML = `<div class="script"><h4>Seu código de ativação</h4><p style="font-size:26px;font-weight:800;color:var(--gold);letter-spacing:.08em">${wa.code}</p><p>Número registrado: +${wa.num}${wa.emp ? " · " + wa.emp.replace(/</g,"&lt;") : ""}<br>Status: aguardando ativação do servidor. Envie este código ao Zé no Muse, junto com a confirmação de que você autorizou na Meta no passo 1.</p></div>`;
+}
 
 /* Testar */
 function testSelf(){
